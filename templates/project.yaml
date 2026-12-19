@@ -1,0 +1,25 @@
+project_id: mc-animation-001
+title: ""
+creator: ""
+version: 0.1.0
+source_policy:
+  keep_urls_private: true
+  source_files: []
+research:
+  reference_cards: []
+  evidence_root: evidence/
+  status: 未开始
+story:
+  premise_question: ""
+  protagonist_desire: ""
+  obstacle_mechanism: ""
+  choice_cost: ""
+  ending_result: ""
+  status: 未开始
+production:
+  animatic: 未开始
+  greybox: 未开始
+  animation: 未开始
+  lighting: 未开始
+  render: 未开始
+  review: 未开始

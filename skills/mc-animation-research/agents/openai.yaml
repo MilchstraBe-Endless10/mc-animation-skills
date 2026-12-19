@@ -1,0 +1,3 @@
+display_name: MC Animation Reference Research
+short_description: Turn reference videos into evidence-backed, reusable production functions.
+default_prompt: Use $mc-animation-research to build an editable, evidence-backed Minecraft animation workflow.

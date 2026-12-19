@@ -1,0 +1,3 @@
+display_name: MC Animation Production
+short_description: Run an end-to-end Minecraft animation workflow from evidence to editable animatic and render.
+default_prompt: Use $mc-animation-production to build an editable, evidence-backed Minecraft animation workflow.
