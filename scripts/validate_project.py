@@ -8,7 +8,11 @@ REQUIRED = ["project.yaml", "story-bible.md", "episode-outline.md", "beat-sheet.
 
 def check_csv(path: Path, required: set[str]) -> list[str]:
     with path.open(newline="", encoding="utf-8") as f:
-        fields = set(next(csv.reader(f)))
+        rows = csv.reader(f)
+        try:
+            fields = set(next(rows))
+        except StopIteration:
+            return sorted(required)
     return sorted(required - fields)
 
 def main() -> int:
