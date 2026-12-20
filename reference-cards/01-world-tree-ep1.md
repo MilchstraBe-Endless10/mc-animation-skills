@@ -1,5 +1,7 @@
 # W01 世界树传说第一集：起源
 
+> 历史摘记，可能有漏段、旧误标或较早的判断。优先读[更新的分章与镜头卡](../skills/mc-animation-storytelling/references/works/W01.md)和[原创改写模板](../skills/mc-animation-storytelling/assets/W01.md)。
+
 本卡基于《章节节拍卡_1fps全覆盖复核_2026-12-02.md》、逐镜证据和原创迁移文档整理。它记录创作功能，不复写原剧情。
 
 - 观看状态：`1fps全覆盖`，章节已逐张核对。

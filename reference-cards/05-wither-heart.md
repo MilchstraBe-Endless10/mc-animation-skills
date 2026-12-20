@@ -1,5 +1,7 @@
 # W05《Wither Heart》拆解卡（2026-12-03）
 
+> 历史摘记，可能有漏段、旧误标或较早的判断。优先读[更新的分章与镜头卡](../skills/mc-animation-storytelling/references/works/W05.md)和[原创改写模板](../skills/mc-animation-storytelling/assets/W05.md)。
+
 **媒体**：`BV1ib41177We_p1`，1280×720，30 fps，**268.153 s**，8,038 帧，图板 17 张。
 **证据等级**：图板 17/17 逐张实看；切点走 `verify_settle`（K=12）；亮度走逐帧 luma；字幕走 tesseract eng（83 条）。**声音未听辨**（只做过信号与 ASR 假说）。
 

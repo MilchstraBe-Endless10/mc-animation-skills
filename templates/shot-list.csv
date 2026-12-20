@@ -1,2 +1,2 @@
 shot_id,chapter_id,beat_id,story_job,framing,camera_position,movement,screen_direction,entry_state,exit_state,dialogue_or_text,sound_intent,effect_recipe,edit_reason,evidence_level
-S001,C01,B001,environment,,,,,,,,,,[创]
+S001,C01,B001,environment,,,,,,,,,,,[创]

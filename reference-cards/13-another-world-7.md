@@ -1,5 +1,7 @@
 # W13《至异世界的明天 #7》参考卡
 
+> 历史摘记，可能有漏段、旧误标或较早的判断。优先读[更新的分章与镜头卡](../skills/mc-animation-storytelling/references/works/W13.md)和[原创改写模板](../skills/mc-animation-storytelling/assets/W13.md)。
+
 本卡保留已核对的章节、画面和字幕证据。它用于抽取叙事功能，不用于复制原剧情。
 
 # W13《至异世界的明天 #7》章节与节拍（2026-12-03）

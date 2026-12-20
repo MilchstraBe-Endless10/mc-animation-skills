@@ -9,15 +9,9 @@ metadata:
 
 Build a reusable reference card for each work. The card must let a creator learn how the work creates an effect without copying its plot.
 
-## Evidence order
+## 从播放页进入故事
 
-1. Capture the work identity, URL, version, duration, resolution, and source file hash.
-2. Build a time base from actual packet PTS. Do not calculate time as frame number divided by nominal FPS.
-3. Produce navigation sheets and candidate cut windows.
-4. Review chapters and shots against the original-size evidence.
-5. Record audio measurements or ASR as signals only. Mark anything needing actual listening as pending.
-6. Write interpretation only after the factual fields are complete.
-7. End with transferable functions and an explicit originality boundary.
+先读[按场观片和移交分镜](references/watch.md)。优先直接打开链接，按场记录动作与信息变化。已入库作品查[选片表](../mc-animation-storytelling/references/catalog.md)，仅补缺口。新片以[证据字段](references/evidence-ledger.md)记载实际可见内容，随片写入相同格式的作品卡和独立原创模板。不要把逐帧截图作为前置要求。来源时间需要精查才用实际 PTS。
 
 ## Evidence labels
 
@@ -30,7 +24,7 @@ Never promote a `[推]` or `[测]` into a visible fact. If a frame, subtitle, or
 
 ## Reference card fields
 
-For every video, complete the fields in [evidence-card.md](../../templates/evidence-card.md). At minimum include:
+For every video, complete the fields below (the full repository includes templates/evidence-card.md). At minimum include:
 
 - the audience question created by the title or opening
 - protagonist, opposing force, rule, and cost
@@ -41,20 +35,13 @@ For every video, complete the fields in [evidence-card.md](../../templates/evide
 - measured pacing and any uncertainty
 - transferable functions and a list of elements that must not be copied
 
-## Status vocabulary
+## Coverage
 
-Use these states exactly and do not skip a level:
-
-- Viewing: `未播` → `分段已播` → `连续播已证`
-- Shots: `候选` → `抽样` → `切点窗已核` → `整片已核`
-- Sound: `仅信号` → `ASR假说` → `实际听辨` → `声画同步已核`
-- Cross-platform: `未比对` → `抽样配准` → `逐帧登记` → `原尺寸复核`
-
-If evidence is missing, downgrade the state before adding new conclusions.
+分别记录入口、试播、字幕或简介、视觉区间与方式、声音与跨版本证据。历史记录和本次观察分列。仅页面播放记为试播，采样只记对应区间。音量不证明听辨。查不到的证据标待核，不据此升级整片。
 
 ## What the analysis is for
 
-A good card answers “what should we borrow as a method?” with a function, a condition, and a visible result. It does not answer with a copied sequence of characters and events. Finish with at least three original transfer prompts, for example:
+A good card answers “what should we borrow as a method?” with a function, a condition, and a visible result. It does not answer with a copied sequence of characters and events. Deliver an editable original short with a second ending. Use these questions to review it.
 
 - “How can a rule be demonstrated through an irreversible choice?”
 - “How can a chapter end by changing who controls the next action?”

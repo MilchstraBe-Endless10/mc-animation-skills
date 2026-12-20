@@ -1,3 +1,4 @@
-display_name: MC Animation Production
-short_description: Run an end-to-end Minecraft animation workflow from evidence to editable animatic and render.
-default_prompt: Use $mc-animation-production to build an editable, evidence-backed Minecraft animation workflow.
+interface:
+  display_name: "MC 动画制作"
+  short_description: "把原创短片按镜头排成制作计划，检查动作、场景、灯光和剪辑"
+  default_prompt: "请用 $mc-animation-production 把 W19 改成一场景的 24 秒动画制作计划。"

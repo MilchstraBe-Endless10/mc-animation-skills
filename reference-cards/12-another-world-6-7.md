@@ -1,5 +1,7 @@
 # W12《至异世界的明天 #6》拆解卡（2026-12-03，机器合成）
 
+> 历史摘记，可能有漏段、旧误标或较早的判断。优先读[更新的分章与镜头卡](../skills/mc-animation-storytelling/references/works/W12.md)和[原创改写模板](../skills/mc-animation-storytelling/assets/W12.md)。
+
 > 本卡由 `work_card.py` 从「章节文档 + 实测数据」合成：**章节表、配方原文照搬并注明出处**，统计数字为本轮实测。不新增未经观看的断言。
 
 ## 一、体量与节奏（实测）

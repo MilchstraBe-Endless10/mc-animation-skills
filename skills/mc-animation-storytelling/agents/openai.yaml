@@ -1,3 +1,4 @@
-display_name: MC Animation Storytelling
-short_description: Design an original Minecraft animation premise, chapters, beats, and shot plan.
-default_prompt: Use $mc-animation-storytelling to build an editable, evidence-backed Minecraft animation workflow.
+interface:
+  display_name: "MC 动画编剧"
+  short_description: "从二十部案例中选一种方法，写出原创章节、节拍与可编辑分镜"
+  default_prompt: "请用 $mc-animation-storytelling 用 W14 的方法写一部原创短片，导出可改写的分镜表。"

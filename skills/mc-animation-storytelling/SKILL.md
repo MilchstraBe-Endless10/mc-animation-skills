@@ -7,6 +7,10 @@ metadata:
 
 # MC Animation Storytelling
 
+用户提到片名、W 编号或希望模仿效果时先读[选片表](references/catalog.md)，仅加载选中的分章卡和对应原创模板。按交付目标选镜组，解释其信息作用。默认用中文，保留用户自己的角色、场景和时长约束。每次改稿同步改动开场证据、选择成本和结尾动作。给出一条替代结局及删除测试。
+
+使用 [draft.py](scripts/draft.py) 时，传入 W 编号或编辑过的样稿路径，再传入一个新目录。按样稿七列格式逐行排镜。导出对应三章起步的短片或自行增减行数。脚本只做机械排时，检查角色称谓、动作因果与道具位置仍需读稿。自由写作不受样稿镜数限制。
+
 The objective is a complete effect with a new story. Reference works supply methods, constraints, and questions. They do not supply the user's characters, world, dialogue, scene order, or ending.
 
 ## Six-step writing chain

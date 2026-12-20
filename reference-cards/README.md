@@ -1,4 +1,6 @@
-# 参考卡索引
+# 早期参考卡索引
+
+**优先使用[新版分章卡与原创练习](../skills/mc-animation-storytelling/references/catalog.md)。** 旧稿保留历史记录，长片有漏段，部分观察已修正。W12 对应 #6，W13 对应 #7。
 
 这些卡来自本项目 20 部参考作品的研究交付。卡片中的数字和状态保留原研究口径，引用时请同时读取证据来源和状态，不要把机器镜头数当成人工逐镜观看。
 
@@ -25,4 +27,4 @@
 | W19 | `19-is-this-the-job.md` |
 | W20 | `20-she-said.md` |
 
-W12/W13 may be combined in the source delivery because they share a series folder. Keep their episode boundaries separate when writing new work.
+W12 的旧文件名带有两个集号，实际内容仅为第 6 集。

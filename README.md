@@ -2,6 +2,37 @@
 
 一套面向新手创作者的 Minecraft 动画研究、原创编剧和制作工作流。它把参考视频拆成可以复用的创作方法，而不是复制任何一部作品的剧情。
 
+## 第一条动画从这里开始
+
+**[20 部作品和 20 个原创短片 · 按想练的效果选](./skills/mc-animation-storytelling/references/catalog.md)**　每个编号都有选题思路、剧情方案、故事架构、分章节拍、关键镜头和可改写的独立样稿。
+
+第一次建议做 [W19《这份工作只需要点头吗》](./skills/mc-animation-storytelling/assets/W19.md)。一个摊位、两个角色、三次上盘，24 秒能试出喜剧节奏。第三次保留前两次的正面构图，但点头只做一半。先拿方块摆出这个停顿，能看懂再做表情。想知道为什么这样拍，读[参考片的身份误会怎样升级](./skills/mc-animation-storytelling/references/works/W19.md)。
+
+### 直接对 Skill 说
+
+> $mc-animation-storytelling 用 W14 的线索重读方法写一部矿井短片。换掉人物、规则、决定和结尾，给我三章、可拍的动作和两个结局。
+
+> $mc-animation-research 打开我给的视频网址，按场梳理谁做了什么、下一步有什么变化。有争议再回看，不逐帧截图。把方法移交给原创分镜。
+
+> $mc-animation-production 把我改过的短片表排成动态分镜，先检查时间、镜头方向、道具连续性和静音可读性。
+
+### 改稿和导出
+
+在仓库根目录使用 Python 3.9 或更新版本，只需标准库。下面的输出目录为示例，每次选一个新的目录。也可以直接在 Markdown 中创作。
+
+```bash
+python3 skills/mc-animation-storytelling/scripts/draft.py W19 ../film-v1
+python3 scripts/validate_project.py ../film-v1
+# 编辑 film-v1/story-bible.md 后，按新秒数和镜头顺序导出第二版
+python3 skills/mc-animation-storytelling/scripts/draft.py ../film-v1/story-bible.md ../film-v2
+```
+
+改标题、角色、规则和两种代价时，也要同步改镜头里的动作。脚本只计算时间和编号，保留编剧写下的内容。连续同名章合并，每行一拍一镜。可见动作、行动者、景别与机位、结果、动效或声音提示都能编辑。机位说明合并在 framing，视听提示合并在 effect_recipe，未设计的专业分栏留空。
+
+每次生成故事稿、章节大纲、节拍表、分镜表与项目配置五个文件。视听提示是制作意图。把耗时动作拆成多镜，避免一镜要求两个不连续机位。录音、动画和渲染由后续制作完成。
+
+只装剧情技能时，保留整个 `mc-animation-storytelling` 目录即可读案例和导出。使用三技能之间的交接时，保留 `skills/` 下的同级结构。参见[链接观片流程](skills/mc-animation-research/references/watch.md)和[核验说明](STATUS.md)。
+
 ## 解决的问题
 
 - 从视频得到可核对的画面事实、章节、节拍和镜头语言。
@@ -17,17 +48,19 @@
 | 参考研究 | 逐视频建立证据卡、章节、节拍、镜头和节奏数据 | `skills/mc-animation-research/SKILL.md` |
 | 剧情与叙事 | 选题、故事架构、章节、拍点、结尾和改稿 | `skills/mc-animation-storytelling/SKILL.md` |
 
-## 快速开始
+## 空白项目起步
 
 1. 复制 `templates/project.yaml`、`templates/evidence-card.md` 和 `templates/story-bible.md` 到新项目。
 2. 先用参考研究技能建立事实卡，给每条判断标注 `[见]`、`[测]`、`[推]` 或 `[创]`。
 3. 再用剧情技能抽取功能，不搬运人物、世界观、台词或剧情顺序。
 4. 用 `templates/episode-outline.md`、`templates/beat-sheet.csv` 和 `templates/shot-list.csv` 生成原创方案。
-5. 运行 `python scripts/validate_project.py <项目目录>` 检查字段和证据状态。
+5. 运行 `python scripts/validate_project.py <项目目录>` 检查文件、必需字段和列数。证据等级需要对照原始记录复核。
+
+运行 `python3 scripts/check_library.py` 可离线检查所有案例的导航、章节、镜头关联、导出时间线与改稿保护。
 
 ## 当前参考库
 
-`reference-cards/` 收录了本项目已经完成章节与节拍整理的 20 部参考作品摘要。它们是研究快照，不是原片脚本，也不替代后续逐帧或人工听辨。
+`reference-cards/` 保存旧研究摘记。新创作优先用上方选片表，那里补齐了长片段落，标明了旧记录的订正。
 
 ## 核心原则
 
@@ -40,7 +73,7 @@
 ## 目录约定
 
 - `skills/` 可被 Codex 或其他 Agent Skills 兼容工具加载的技能。
-- `references/` 技能按需读取的详细规则。
+- `skills/*/references/` 技能按需读取的详细规则。
 - `templates/` 可以复制并持续编辑的项目模板。
 - `reference-cards/` 参考作品的可复用摘要。
 - `scripts/` 无第三方依赖的校验脚本。

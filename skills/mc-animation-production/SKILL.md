@@ -34,7 +34,7 @@ Do not turn a reference plot into the user's plot. Extract reusable functions su
 ## Render workflow
 
 1. Lock the story bible and episode outline.
-2. Build a 25–40 shot animatic with temporary sound.
+2. Start from the [editable story catalog](../mc-animation-storytelling/references/catalog.md) or the user’s own outline. Time a rough cut with temporary sound. Let the action determine the number of shots.
 3. Greybox only the geometry used by the shot list. Check axis, screen direction, and exits.
 4. Separate characters, props, environment, lights, and effects so each can be changed independently.
 5. Animate key poses first, then transitions. Include anticipation, contact, reaction, and recovery for impacts.
