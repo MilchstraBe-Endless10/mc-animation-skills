@@ -4,7 +4,7 @@
 
 [查看逐片复看进度](skills/mc-shot-atlas/references/checked.md) · [查原待核清单](skills/mc-shot-atlas/references/queue.csv) · [按镜头功能改写](skills/mc-shot-atlas/references/transfer.md)
 
-[连续核实最新进度](skills/mc-shot-atlas/references/progress.md) · [W14 动作衔接](skills/mc-shot-atlas/references/W14-edit.md) · [W20 倒计时与画幅切换](skills/mc-shot-atlas/references/W20-edit.md)
+[连续核实最新进度](skills/mc-shot-atlas/references/progress.md) · [W01 开场与叠化](skills/mc-shot-atlas/references/W01-opening.md) · [W14 动作衔接](skills/mc-shot-atlas/references/W14-edit.md) · [W20 倒计时与画幅切换](skills/mc-shot-atlas/references/W20-edit.md)
 
 按镜号查询优先显示连续画面记录。旧摘记和机器候选另行保留。整片进度以各时间轴第一个缺口为准。
 

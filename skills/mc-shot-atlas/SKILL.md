@@ -9,7 +9,7 @@ description: Query Minecraft animation references by work W01–W20, split part,
 
 ## 先区分证据
 
-先读[最新连续进度](references/progress.md)、[W14 动作衔接](references/W14-edit.md)和[W20 倒计时与画幅切换](references/W20-edit.md)。原始姿态列记录当时的候选判断。按同一编号查本轮记录，优先使用连续画面的修正，再看多点观察，最后才引用原始机器候选。回答注明证据等级，禁止用段落情绪代填单镜动作。调用[按功能改写](references/transfer.md)时选择一个信息变化，改变场景、目标、动作结果，给出一份可试剪的秒表和删镜测试。
+先读[最新连续进度](references/progress.md)、[W01 开场与叠化](references/W01-opening.md)、[W14 动作衔接](references/W14-edit.md)和[W20 倒计时与画幅切换](references/W20-edit.md)。原始姿态列记录当时的候选判断。按同一编号查本轮记录，优先使用连续画面的修正，再看多点观察，最后才引用原始机器候选。回答注明证据等级，禁止用段落情绪代填单镜动作。调用[按功能改写](references/transfer.md)时选择一个信息变化，改变场景、目标、动作结果，给出一份可试剪的秒表和删镜测试。
 
 ```bash
 python3 scripts/atlas.py W14 --continuous --shot 97
@@ -23,12 +23,12 @@ python3 scripts/atlas.py W11 --remaining --limit 3
 
 用户要求全片时用 `--gaps` 找到所选片最早的缺口。原待核子集用 `--pending`，它包括旧抽点。全片以所有候选区间为准。按 PTS 从片头到片尾推进，包含字幕卡和黑场。只把有连续证据的区间排除。不要运行抽样脚本替代连续检查。
 
-用安装了 PyAV 和 NumPy 的 Python，MEDIA 指原片目录，NEXT 是新建的本地图页父目录。下例以 W01 的首段为例，执行前先查缺口。默认宽度 224，可调高。快速动作、遮挡或文字不清时用更大尺寸复看整段。
+用安装了 PyAV 和 NumPy 的 Python，MEDIA 指原片目录，NEXT 是新建的本地图页父目录。下例以 W01 的一段为例，执行前先查缺口。默认宽度 224，可调高。快速动作、遮挡或文字不清时用更大尺寸复看整段。
 
 ```bash
 python3 scripts/atlas.py W01 --gaps --limit 1
-python3 scripts/continuous.py MEDIA NEXT W01P1 1 4
-python3 scripts/record.py MEDIA W01P1 notes.csv NEXT/W01P1_1_4
+python3 scripts/continuous.py MEDIA NEXT W01P1 5 5
+python3 scripts/record.py MEDIA W01P1 notes.csv NEXT/W01P1_5_5
 ```
 
 每页从左至右、从上至下看完所有格。末页以 frames.csv 为准。只有实看过的图页才能写入。每个区间写一行 UTF-8 CSV，表头如下。
