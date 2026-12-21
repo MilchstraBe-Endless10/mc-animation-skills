@@ -1,5 +1,11 @@
 # 研究覆盖与边界
 
+## 2026-12-21 画面复看
+
+[查看逐片复看进度](skills/mc-shot-atlas/references/checked.md) · [查原待核清单](skills/mc-shot-atlas/references/queue.csv) · [按镜头功能改写](skills/mc-shot-atlas/references/transfer.md)
+
+本轮看过 270 个区间的多点画面，其中 28 个看过全部连续缩帧。原 8,536 个动作待核区间中，20 个看过连续缩帧，194 个仅看过多点，其余 8,322 个本轮未看。尚未完整看完任何一部。按编号查询时优先显示本轮画面记录，保留旧分类供核对。
+
 ## 2026-12-21 逐镜候选库
 
 新增[逐镜目录](skills/mc-shot-atlas/references/index.md)。21 条时间轴已连续覆盖。13,041 个区间中的 12,009 个用已有图样匹配，1,032 个直接按原片时间补取。1,873 行有画面摘记，包含 W19 的 110 个本轮样点。8,536 行姿态栏为动作待核。画面分类、局部位移及亮度无法独立证实人物身份、动作、具体特效、转场和创作者本意。全片逐镜人工验收仍未完成。详见[证据与复核顺序](skills/mc-shot-atlas/references/method.md)。

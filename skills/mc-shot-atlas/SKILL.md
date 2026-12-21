@@ -7,6 +7,25 @@ description: Query Minecraft animation references by work W01–W20, split part,
 
 默认用中文。先查[作品与镜号目录](references/index.md)。需要筛选时运行本技能目录下的 `python3 scripts/atlas.py`，只读请求命中的几行以及必要的前后镜。查询、播放页和节奏试排仅依赖 Python 标准库。
 
+## 先区分证据
+
+先读[本轮覆盖与纠错](references/checked.md)。原始姿态列记录当时的候选判断。按同一编号查本轮记录，优先使用连续画面的修正，再看多点观察，最后才引用原始机器候选。回答注明证据等级，禁止用段落情绪代填单镜动作。调用[按功能改写](references/transfer.md)时选择一个信息变化，改变场景、目标、动作结果，给出一份可试剪的秒表和删镜测试。
+
+```bash
+python3 scripts/atlas.py W14 --continuous --shot 97
+python3 scripts/atlas.py ALL --checked --find 遮挡 --limit 4
+python3 scripts/atlas.py W11 --remaining --limit 3
+```
+
+`--checked` 包含多点和连续缩帧，`--continuous` 只看有连续画面记录的候选区间，`--remaining` 只找原动作待核且尚未抽看的行。`--history` 查旧摘记。加 `--around` 会另外显示不符合筛选的相邻行以便比对。筛选只定位播放页起点，页内仍可看全片。
+
+准备新的复看材料时用 PyAV 与 NumPy。MEDIA 指同版本本地原片目录，OUT 和 NEXT 用新目录。生成图页不会自动升级证据。按页逐行查看，缩图有歧义时回原分辨率，记录实看范围、PTS、可见细节、未决问题，再更新对应 CSV 和队列。连续页按 PTS 排序，末页空白格跳过。以播放时间核对前后窗，切勿将相邻候选直接当成独立镜头。
+
+```bash
+python3 scripts/sequence.py MEDIA OUT W11P1 --remaining --start 1 --end 40 --width 256
+python3 scripts/continuous.py MEDIA NEXT W14P1 95 98 --width 224
+```
+
 ## 找到要看的段落
 
 ```bash
