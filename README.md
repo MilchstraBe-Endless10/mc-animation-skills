@@ -4,7 +4,9 @@
 
 [查看逐片复看进度](skills/mc-shot-atlas/references/checked.md) · [查原待核清单](skills/mc-shot-atlas/references/queue.csv) · [按镜头功能改写](skills/mc-shot-atlas/references/transfer.md)
 
-本轮看过 270 个区间的多点画面，其中 28 个看过全部连续缩帧。原 8,536 个动作待核区间中，20 个看过连续缩帧，194 个仅看过多点，其余 8,322 个本轮未看。尚未完整看完任何一部。按编号查询时优先显示本轮画面记录，保留旧分类供核对。
+[连续核实最新进度](skills/mc-shot-atlas/references/progress.md) · [W14 完整画面复看与原创试排](skills/mc-shot-atlas/references/W14-edit.md)
+
+按镜号查询优先显示连续画面记录。旧摘记和机器候选另行保留。整片进度以各时间轴第一个缺口为准。
 
 [打开 20 部逐镜目录](skills/mc-shot-atlas/references/index.md) · [查看核验范围](skills/mc-shot-atlas/references/method.md) · [用自己的剧本试排](skills/mc-shot-atlas/references/practice.md)
 

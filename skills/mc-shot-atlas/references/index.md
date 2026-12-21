@@ -1,6 +1,6 @@
 # 逐镜目录 · 20 部 / 21 个媒体
 
-[本轮画面记录和待核清单](checked.md) · [连续缩帧记录](continuous.csv) · [20 个原创练习](transfer.md)
+[连续画面进度与缺口](progress.md) · [连续缩帧记录](continuous.csv) · [20 个原创练习](transfer.md)
 
 按片选表。数字链接为首尾镜号，最多 250 行一份。GitHub 表格较宽，可横向滚动。要看单镜和相邻段落，建议用[检索与回放工具](../SKILL.md)。
 

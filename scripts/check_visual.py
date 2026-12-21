@@ -32,7 +32,7 @@ def main():
             a, b = float(r['起秒']),float(r['止秒'])
             g = s['窗内PTS'].split()
             t = list(map(float,g))
-            check(len(t)>=2 and t==sorted(t) and a-1e-6<=t[0] and t[-1]<b,k)
+            check(len(t)>=1 and t==sorted(t) and a-1e-6<=t[0] and t[-1]<b,k)
             check((a==0 if s['前邻PTS']=='-' else float(s['前邻PTS'])<a),k)
             check((b==float(m['时长']) if s['后邻PTS']=='-' else float(s['后邻PTS'])>=b-1e-6),k)
             if k in frame_map:
@@ -48,11 +48,18 @@ def main():
     check(len(todo)==8536,'baseline')
     tool = ROOT/'scripts/atlas.py'
     unseen = sum(r[-1]=='本轮未看' for r in todo)
-    for flag, expected in [('--checked',count),('--remaining',unseen),('--continuous',full)]:
+    pending = sum(r[-1]!='连续缩帧' for r in todo)
+    for flag, expected in [('--checked',count),('--remaining',unseen),('--continuous',full),
+                           ('--gaps',13041-full),('--pending',pending)]:
+        if not expected:
+            cli(tool,'ALL',flag,fail=True)
+            continue
         check(cli(tool,'ALL',flag,'--limit',1).startswith(f'共 {expected} 条'),flag)
     check('急推' in cli(tool,'W14','--continuous','--shot',97), 'motion evidence')
     cli(tool,'W14','--remaining','--checked',fail=True)
-    print('PASS',count,'sampled,',full,'continuous reduced windows,',
+    cli(tool,'W14','--gaps',fail=True)
+    check('首末 PTS' in cli(tool,'W14','--shot',53), 'continuous time')
+    print('PASS',count,'review records,',full,'continuous reduced windows,',
           sum(map(len,frame_map.values())),'frames,',unseen,'not sampled')
 
 

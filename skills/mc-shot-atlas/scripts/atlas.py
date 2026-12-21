@@ -31,7 +31,7 @@ def annotated(key):
         row['复看范围'] = '连续缩帧' if seq else '多点抽看' if sample else '本轮未看'
         for field in FIELDS:
             row['复看'+field] = sample.get(field, '')
-        for field in ['解码帧数', '连续画面记录', '剪接建议']:
+        for field in ['首PTS', '末PTS', '解码帧数', '连续画面记录', '剪接建议']:
             row[field] = seq.get(field, '')
         yield row
 
@@ -50,6 +50,8 @@ def select(table, a):
         if a.beat and a.beat.upper() not in r['拍']:continue
         if a.checked and not r['复看窗内PTS']:continue
         if a.continuous and not r['连续画面记录']:continue
+        if a.gaps and r['连续画面记录']:continue
+        if a.pending and (r['姿态候选']!='动作待核' or r['连续画面记录']):continue
         if a.remaining and (r['姿态候选']!='动作待核' or r['复看窗内PTS']):continue
         if a.find and not all(term in search_text(r) for term in a.find):continue
         if a.min_seconds and float(r['秒数'])<a.min_seconds:continue
@@ -64,7 +66,8 @@ def explain(r,beats):
                  if r['连续画面记录'] else "  点间动作与切法待连续复核")
         return '\n'.join([
             f"{r['编号']}  {r['起秒']}–{r['止秒']} 秒  {r['章']} {r['拍']}  {r['回看']}",
-            f"  {r['复看范围']} · 抽样 PTS　{r['复看窗内PTS']}",
+            (f"  连续缩帧 · 首末 PTS　{r['首PTS']}–{r['末PTS']}" if r['连续画面记录']
+             else f"  多点抽看 · 抽样 PTS　{r['复看窗内PTS']}"),
             f"  画面　{r['复看景别']} · {r['复看运镜线索']} · {r['复看人物与动作']}",
             f"  效果　{r['复看视觉效果']}　转场初判　{r['复看转场判断']}",
             extra,
@@ -92,7 +95,9 @@ def run():
     p.add_argument('--beat')
     p.add_argument('--history',action='store_true',help='only with local observations')
     mode=p.add_mutually_exclusive_group()
-    mode.add_argument('--checked',action='store_true',help='本轮看过多点画面，含连续缩帧')
+    mode.add_argument('--checked',action='store_true',help='有直接画面记录，含连续缩帧')
+    mode.add_argument('--gaps',action='store_true',help='整条时间轴尚缺连续记录的区间')
+    mode.add_argument('--pending',action='store_true',help='原动作待核且尚缺连续记录，含旧抽点')
     mode.add_argument('--continuous',action='store_true',help='本轮逐张看过连续缩帧')
     mode.add_argument('--remaining',action='store_true',help='原动作待核且本轮未抽看')
     p.add_argument('--min-seconds',type=float)

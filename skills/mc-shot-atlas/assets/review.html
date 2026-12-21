@@ -28,7 +28,7 @@ small,#info,.dim{color:#afbbb3}#timeline{font:15px monospace;color:#c1fca3}
 <div id="timeline"></div><p id="info"></p>
 <div class="row"><label>镜号 <input id="number" type="number" min="1"></label>
 <input id="query" placeholder="筛选节拍、推近、情绪…" aria-label="筛选"></div>
-<select id="scope" aria-label="复看范围"><option value="">全部候选</option><option>本轮看过</option><option>连续缩帧</option><option>待抽看</option></select>
+<select id="scope" aria-label="复看范围"><option value="">全部候选</option><option>本轮看过</option><option>连续缩帧</option><option>全片缺口</option><option>待连续核实</option></select>
 <select id="lookup" size="7" aria-label="候选镜头"></select>
 </section>
 <section><h2 id="heading"></h2><div id="cue"></div><div id="card"></div>
@@ -54,7 +54,7 @@ function lookup(){
  rows.forEach((r,i)=>{
   const scope=el('scope').value;
   if(scope==='本轮看过'&&!r.复看窗内PTS||scope==='连续缩帧'&&!r.连续画面记录||
-     scope==='待抽看'&&(r.复看窗内PTS||r.姿态候选!=='动作待核'))return;
+     scope==='全片缺口'&&r.连续画面记录||scope==='待连续核实'&&(r.连续画面记录||r.姿态候选!=='动作待核'))return;
   const fields=r.复看窗内PTS?Object.keys(r).filter(k=>k.startsWith('复看')||['编号','章','拍','连续画面记录','剪接建议','媒体'].includes(k)):Object.keys(r);
   if(!q||fields.some(k=>r[k].toLowerCase().includes(q)))
    options.push(new Option(r.编号+' · '+(+r.起秒).toFixed(2)+'s · '+r.拍+' '+(r.复看剧情节拍||r.段内事件),i,false,i===current));
@@ -78,7 +78,7 @@ function show(i){
  '视觉效果':r.复看视觉效果,'转场初判':r.复看转场判断,
  ...(r.连续画面记录?{'连续画面':r.解码帧数+' 帧 · '+r.连续画面记录,'剪接建议':r.剪接建议}:{}),
  '节拍解读':r.复看剧情节拍,'情绪解读':r.复看情绪解读,'设计假说':r.复看设计理由,
- '抽样 PTS':r.复看窗内PTS
+ ...(r.连续画面记录?{'首末 PTS':r.首PTS+' → '+r.末PTS}:{'旧抽点 PTS':r.复看窗内PTS})
  }:{
  '画面摘记':r.画面摘记||'尚无单独画面摘记','入镜判据':r.入镜判据+' · 差值 '+r.突变值,
  '运镜推测':r.运镜推测+' · 支持 '+r.支持对+'/'+r.总对+' 对',

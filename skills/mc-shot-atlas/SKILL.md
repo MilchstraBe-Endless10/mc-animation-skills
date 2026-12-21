@@ -9,7 +9,7 @@ description: Query Minecraft animation references by work W01–W20, split part,
 
 ## 先区分证据
 
-先读[本轮覆盖与纠错](references/checked.md)。原始姿态列记录当时的候选判断。按同一编号查本轮记录，优先使用连续画面的修正，再看多点观察，最后才引用原始机器候选。回答注明证据等级，禁止用段落情绪代填单镜动作。调用[按功能改写](references/transfer.md)时选择一个信息变化，改变场景、目标、动作结果，给出一份可试剪的秒表和删镜测试。
+先读[最新连续进度](references/progress.md)和[W14 剪辑案例](references/W14-edit.md)。原始姿态列记录当时的候选判断。按同一编号查本轮记录，优先使用连续画面的修正，再看多点观察，最后才引用原始机器候选。回答注明证据等级，禁止用段落情绪代填单镜动作。调用[按功能改写](references/transfer.md)时选择一个信息变化，改变场景、目标、动作结果，给出一份可试剪的秒表和删镜测试。
 
 ```bash
 python3 scripts/atlas.py W14 --continuous --shot 97
@@ -19,12 +19,25 @@ python3 scripts/atlas.py W11 --remaining --limit 3
 
 `--checked` 包含多点和连续缩帧，`--continuous` 只看有连续画面记录的候选区间，`--remaining` 只找原动作待核且尚未抽看的行。`--history` 查旧摘记。加 `--around` 会另外显示不符合筛选的相邻行以便比对。筛选只定位播放页起点，页内仍可看全片。
 
-准备新的复看材料时用 PyAV 与 NumPy。MEDIA 指同版本本地原片目录，OUT 和 NEXT 用新目录。生成图页不会自动升级证据。按页逐行查看，缩图有歧义时回原分辨率，记录实看范围、PTS、可见细节、未决问题，再更新对应 CSV 和队列。连续页按 PTS 排序，末页空白格跳过。以播放时间核对前后窗，切勿将相邻候选直接当成独立镜头。
+## 连续复核与续做
+
+用户要求全片时用 `--gaps` 找到所选片最早的缺口。原待核子集用 `--pending`，它包括旧抽点。全片以所有候选区间为准。按 PTS 从片头到片尾推进，包含字幕卡和黑场。只把有连续证据的区间排除。不要运行抽样脚本替代连续检查。
+
+用安装了 PyAV 和 NumPy 的 Python，MEDIA 指原片目录，NEXT 是新建的本地图页父目录。下例以 W20 的首段为例，执行前先查缺口。默认宽度 224，可调高。快速动作、遮挡或文字不清时用更大尺寸复看整段。
 
 ```bash
-python3 scripts/sequence.py MEDIA OUT W11P1 --remaining --start 1 --end 40 --width 256
-python3 scripts/continuous.py MEDIA NEXT W14P1 95 98 --width 224
+python3 scripts/atlas.py W20 --gaps --limit 1
+python3 scripts/continuous.py MEDIA NEXT W20P1 1 4
+python3 scripts/record.py MEDIA W20P1 notes.csv NEXT/W20P1_1_4
 ```
+
+每页从左至右、从上至下看完所有格。末页以 frames.csv 为准。只有实看过的图页才能写入。每个区间写一行 UTF-8 CSV，表头如下。
+
+```csv
+编号,景别,运镜线索,人物与动作,视觉效果,转场判断,剧情节拍,情绪解读,设计理由,连续画面记录,剪接建议
+```
+
+一批只处理同一媒体的新区间，可列多个目录。先执行上例末行校验，确认记录来自实看后同一命令追加 `--apply` 写入。它检查每帧时间戳和八项字段，更新原待核清单与进度。工具不能验证观察内容是否正确。回到仓库根目录运行 `python3 scripts/check_visual.py` 与 `python3 scripts/check_atlas.py`。逐帧表页码相对于每批目录。只公布文字和时间账，不提交视频或图页。
 
 ## 找到要看的段落
 
