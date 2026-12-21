@@ -9,7 +9,7 @@ description: Query Minecraft animation references by work W01–W20, split part,
 
 ## 先区分证据
 
-先读[最新连续进度](references/progress.md)、[W01 开场与叠化](references/W01-opening.md)、[W01 间歇照明](references/W01-storm.md)、[W01 道具转图解](references/W01-diagram.md)、[W01 追赶距离](references/W01-pursuit.md)、[W14 动作衔接](references/W14-edit.md)和[W20 倒计时与画幅切换](references/W20-edit.md)。原始姿态列记录当时的候选判断。按同一编号查本轮记录，优先使用连续画面的修正，再看多点观察，最后才引用原始机器候选。回答注明证据等级，禁止用段落情绪代填单镜动作。调用[按功能改写](references/transfer.md)时选择一个信息变化，改变场景、目标、动作结果，给出一份可试剪的秒表和删镜测试。
+先读[最新连续进度](references/progress.md)、[W01 开场与叠化](references/W01-opening.md)、[W01 间歇照明](references/W01-storm.md)、[W01 道具转图解](references/W01-diagram.md)、[W01 追赶距离](references/W01-pursuit.md)、[W01 片尾与预告](references/W01-ending.md)、[W14 动作衔接](references/W14-edit.md)和[W20 倒计时与画幅切换](references/W20-edit.md)。原始姿态列记录当时的候选判断。按同一编号查本轮记录，优先使用连续画面的修正，再看多点观察，最后才引用原始机器候选。回答注明证据等级，禁止用段落情绪代填单镜动作。调用[按功能改写](references/transfer.md)时选择一个信息变化，改变场景、目标、动作结果，给出一份可试剪的秒表和删镜测试。
 
 ```bash
 python3 scripts/atlas.py W14 --continuous --shot 97
