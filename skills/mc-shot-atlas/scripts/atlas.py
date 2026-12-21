@@ -1,0 +1,92 @@
+"""Offline reference query and review. Standard library, Python 3.9+."""
+import argparse
+import csv
+import json
+import re
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+INDEX=ROOT/'references'/'shots'
+
+
+def read(path):
+    with path.open(encoding='utf-8-sig',newline='') as f:
+        yield from csv.DictReader(f)
+
+
+def rows(folder):
+    for file in sorted(folder.glob('*.csv')):
+        yield from read(file)
+
+
+def select(table, a):
+    for n,r in enumerate(table,1):
+        if a.shot and n!=a.shot:continue
+        if a.at is not None and not float(r['起秒'])<=a.at<float(r['止秒']):continue
+        if a.beat and a.beat.upper() not in r['拍']:continue
+        if a.find and not all(term in ' '.join(r.values()) for term in a.find):continue
+        if a.min_seconds and float(r['秒数'])<a.min_seconds:continue
+        if a.history and not r['画面摘记']:continue
+        for j in range(max(0,n-1-a.around),min(n+a.around,len(table))):
+            yield j
+
+
+def explain(r,beats):
+    scope=beats[r['编号'][:3],r['拍'].replace('近邻','').split('+')[0]]
+    return '\n'.join([
+        f"{r['编号']}  {r['起秒']}–{r['止秒']} 秒  {r['章']} {r['拍']}  {r['回看']}",
+        f"  观察依据　{r['观察依据']}　{r['画面摘记'] or '无单独画面摘记'}",
+        f"  入镜　{r['入镜判据']}　亮度　{r['亮度实测']}　局部位移　{r['局部动作信号']} {r['动作窗']}",
+        f"  候选　{r['运镜推测']}（{r['支持对']}/{r['总对']}） · {r['景别候选']} · {r['姿态候选']} · {r['特效候选']}",
+        f"  段落　{r['段内事件']} → {r['节拍作用']}　{r['情绪解读']}　{scope['purpose']}",
+        f"  设计假说　{r['设计解读']}",
+        f"  改拍　{r['改拍测试']}　回查　{r['复核优先']}"])
+
+
+def run():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('work',help='W01 … W20, W07P1, W07P2 or ALL',type=str.upper)
+    group=p.add_mutually_exclusive_group()
+    group.add_argument('--shot',type=int)
+    group.add_argument('--at',type=float)
+    p.add_argument('--around',type=int,default=0)
+    p.add_argument('--find',action='append',help='can repeat to combine filters')
+    p.add_argument('--beat')
+    p.add_argument('--history',action='store_true',help='only with local observations')
+    p.add_argument('--min-seconds',type=float)
+    p.add_argument('--limit',type=int,default=8,help='0 for every match')
+    p.add_argument('--csv',type=Path,help='new file, all matches')
+    p.add_argument('--player',type=Path,help='standalone offline HTML with all shots of one media')
+    a=p.parse_args()
+    if a.limit<0 or a.around<0:p.error('数值不能为负数')
+    if a.work=='W07' and (a.at is not None or a.shot or a.player):p.error('请单独选 W07P1 或 W07P2')
+    if a.work=='ALL' and (a.at is not None or a.shot or a.player):p.error('定位时请指定一部作品')
+    if a.beat and not re.fullmatch('B[0-9]{2}',a.beat.upper()):p.error('节拍格式如 B02')
+    chosen=[v for v in read(INDEX/'index.csv') if a.work in ('ALL',v['编号'],v['编号'][:3])]
+    if not chosen:p.error('找不到作品')
+    beats={(r['work'],r['beat']):r for r in read(ROOT/'references/beats.csv')}
+    result=[]
+    for meta in chosen:
+        table=list(rows(INDEX/meta['编号']))
+        subset=sorted(set(select(table,a)))
+        result.extend(table[n] for n in subset)
+    if not result:p.error('未匹配任何镜头，请检查分 P、时间或筛选条件')
+    try:
+        if a.player:
+            html=(ROOT/'assets/review.html').read_text(encoding='utf8')
+            bundle=json.dumps([meta,table,subset[0]],ensure_ascii=False).replace('<',r'\u003c')
+            with a.player.open('x',encoding='utf8') as f:
+                f.write(html.replace('/*DATA*/null',bundle))
+        if a.csv:
+            with a.csv.open('x',encoding='utf-8-sig',newline='') as f:
+                w=csv.DictWriter(f,fieldnames=list(result[0]))
+                w.writeheader()
+                w.writerows(result)
+    except OSError as err:p.error(str(err))
+    print(f'共 {len(result)} 条。区间是切镜候选，段内事件和情绪只作上下文。')
+    if not a.player:
+        for r in result[:a.limit or None]:
+            print(explain(r,beats))
+
+
+if __name__=='__main__':run()

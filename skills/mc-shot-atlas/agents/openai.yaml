@@ -1,0 +1,4 @@
+interface:
+  display_name: "MC 动画逐镜拆解"
+  short_description: "按镜号与时间查找镜头、回放相邻动作、解释剪辑并为原创分镜试排节奏"
+  default_prompt: "请用 $mc-shot-atlas 分析指定片段的前后镜、动作和情绪变化，再把节奏迁移到我的原创故事。"

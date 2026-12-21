@@ -7,6 +7,8 @@ metadata:
 
 # MC Animation Production
 
+已安装同级 [mc-shot-atlas](../mc-shot-atlas/SKILL.md) 时，按编号或秒数查询[逐镜库](../mc-shot-atlas/references/index.md)。做动态分镜前先回看参考镜的前后窗，按本片人物站位和动作重新选择机位。自动标签只作检索线索。
+
 Use this skill as the project coordinator. Keep three layers separate throughout the work.
 
 - **Evidence** records what the reference actually shows or what a tool measured.

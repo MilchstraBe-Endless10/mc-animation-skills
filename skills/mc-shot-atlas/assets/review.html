@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:">
+<title>逐镜放映室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111715;color:#f1f4ec;font:15px/1.55 system-ui,sans-serif}
+header,main{max-width:1400px;margin:auto;padding:18px 3vw}header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #35423d}
+header strong{color:#bfff9e;letter-spacing:.12em}main{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+section{min-width:0}button,input,select,textarea,.load{font:inherit;background:#23302b;color:inherit;border:1px solid #445951;padding:7px 11px;border-radius:5px;max-width:100%}
+button,.load,select{cursor:pointer}button:hover,.load:hover{border-color:#c4ff97}button:disabled{opacity:.4}
+.load,#play{background:#bafa88;color:#162213;font-weight:600}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+video{width:100%;aspect-ratio:16/9;display:block;background:#040806;border-radius:8px}
+h1{font-size:22px;margin:0}h2{font-size:18px;margin-top:0}input[type=number]{width:6em}
+small,#info,.dim{color:#afbbb3}#timeline{font:15px monospace;color:#c1fca3}
+#card{display:grid;grid-template-columns:6em 1fr;gap:10px;margin-top:15px}
+#card b{color:#a5baaf;font-weight:400}#card span{overflow-wrap:anywhere}textarea{width:100%;min-height:115px}
+#cue{color:#ffc57d}#source{flex:1}#lookup{width:100%}hr{border:0;border-top:1px solid #374b42;margin:18px 0}
+@media(max-width:830px){main{grid-template-columns:auto;gap:16px}}
+</style>
+<header><strong>MC / 逐镜放映室</strong><h1 id="source"></h1>
+<label class="load">打开本地 MP4<input id="file" type="file" accept="video/*" hidden></label>
+</header><main>
+<section><video controls playsinline id="film" preload="metadata"></video>
+<div class="row"><button id="prev">← 前镜</button><button id="play">播放本镜</button><button id="next">后镜 →</button>
+<label><input id="loop" type="checkbox">循环</label>
+<select id="speed" aria-label="速度"><option>1</option><option>0.75</option><option>0.5</option><option>0.25</option></select>
+<button id="context">前后各看 1 秒</button></div>
+<div id="timeline"></div><p id="info"></p>
+<div class="row"><label>镜号 <input id="number" type="number" min="1"></label>
+<input id="query" placeholder="筛选节拍、推近、情绪…" aria-label="筛选"></div>
+<select id="lookup" size="7" aria-label="候选镜头"></select>
+</section>
+<section><h2 id="heading"></h2><div id="cue"></div><div id="card"></div>
+<hr><label for="note">复核与改拍笔记</label>
+<textarea id="note" placeholder="镜界是否成立？谁做了什么？景别、运镜、特效如何改变情绪？若改成定机，损失什么？"></textarea>
+<div class="row"><button id="save">导出笔记</button>
+<label class="load">读回笔记<input id="load" type="file" accept=".json" hidden></label>
+<small id="count"></small></div><small>笔记仅存于当前页面，关闭前请导出。视频留在本机。短镜的播放范围受浏览器寻址精度限制。</small></section></main>
+<script>
+'use strict';
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id);
+if(!data){el('info').textContent='请先用 atlas.py 的 --player 选项生成单片页面。'}
+else {
+const [meta,rows,first]=data, v=el('film');
+let current=first, blob='', ready=false,bounds=null,notes={},dirty=false;
+el('source').textContent=meta.编号+' · '+meta.作品;
+el('info').textContent='选择 '+meta.媒体+'.mp4 可在本页回放。未选片时也能查阅全部候选镜头。';
+el('number').max=rows.length;
+function lookup(){
+ const q=el('query').value.trim().toLowerCase();
+ const options=[];
+ rows.forEach((r,i)=>{
+  if(!q||Object.values(r).join(' ').toLowerCase().includes(q))
+   options.push(new Option(r.编号+' · '+(+r.起秒).toFixed(2)+'s · '+r.拍+' '+r.段内事件,i,false,i===current));
+ });
+ el('lookup').replaceChildren(...options);
+ el('lookup').value=String(current);
+}
+function counter(){el('count').textContent=Object.keys(notes).length+' 条笔记'+(dirty?' · 尚未导出':'')}
+function show(i){
+ if(!Number.isInteger(i)||i<0||i>=rows.length)return;
+ bounds=null;v.pause();current=i;
+ const r=rows[i];
+ el('prev').disabled=!i;el('next').disabled=i===rows.length-1;
+ el('number').value=i+1;el('lookup').value=String(i);
+ el('heading').textContent=r.编号+' · '+r.章+' / '+r.拍;
+ el('timeline').textContent=r.起秒+' → '+r.止秒+'  ('+(+r.秒数).toFixed(3)+' s)';
+ el('cue').textContent='待核候选 · '+r.复核优先+' · '+r.观察依据;
+ const card=el('card');card.replaceChildren();
+ for(const [label,text] of Object.entries({
+ '画面摘记':r.画面摘记||'尚无单独画面摘记','入镜判据':r.入镜判据+' · 差值 '+r.突变值,
+ '运镜推测':r.运镜推测+' · 支持 '+r.支持对+'/'+r.总对+' 对',
+ '景别候选':r.景别候选,'姿态候选':r.姿态候选,'局部位移':r.局部动作信号+' '+r.动作窗,
+ '特效候选':r.特效候选+' · '+r.亮度实测,'段落上下文':r.段内事件+' → '+r.节拍作用,
+ '段落情绪':r.情绪解读,'设计假说':r.设计解读,'改拍试验':r.改拍测试
+ })){const b=document.createElement('b'),s=document.createElement('span');b.textContent=label;s.textContent=text;card.append(b,s)}
+ el('note').value=notes[r.编号]||'';
+ if(ready)v.currentTime=Number(r.起秒);
+ counter()
+}
+function play(pad){
+ if(!ready){el('info').textContent='请打开对应版本的 '+meta.媒体+'.mp4';return}
+ const r=rows[current];bounds=[Math.max(0,+r.起秒-pad),Math.min(v.duration,+r.止秒+pad)];
+ v.currentTime=bounds[0];v.playbackRate=+el('speed').value;v.play().catch(e=>el('info').textContent=e.message)
+}
+function tick(){
+ if(bounds&&!v.seeking&&!v.paused&&v.currentTime>=bounds[1]){
+  if(el('loop').checked)v.currentTime=bounds[0];else{v.pause();bounds=null}
+ }
+ requestAnimationFrame(tick)
+}
+el('file').onchange=e=>{
+ const file=e.target.files[0];if(!file)return;
+ ready=false;bounds=null;v.pause();if(blob)URL.revokeObjectURL(blob);
+ v.src=blob=URL.createObjectURL(file);
+ v.onloadedmetadata=()=>{
+  ready=Math.abs(v.duration-Number(meta.时长))<.55&&file.name===meta.媒体+'.mp4';
+  el('info').textContent=ready?'文件名与时长吻合 · 进度条可自由播放，按钮可限定范围':'版本不匹配，定位暂停。请选 '+meta.媒体+'.mp4，时长 '+meta.时长+' 秒。';
+  show(current)
+ };
+ v.onerror=()=>el('info').textContent='无法播放，请检查本机解码支持'
+};
+el('prev').onclick=()=>show(current-1);el('next').onclick=()=>show(current+1);
+el('number').onchange=e=>show(+e.target.value-1);el('lookup').onchange=e=>show(+e.target.value);
+el('speed').onchange=e=>v.playbackRate=+e.target.value;
+el('query').oninput=lookup;el('play').onclick=()=>play(0);el('context').onclick=()=>play(1);
+el('note').oninput=e=>{const id=rows[current].编号;if(e.target.value)notes[id]=e.target.value;else delete notes[id];dirty=true;counter()};
+el('save').onclick=()=>{
+ const a=document.createElement('a');a.download=meta.编号+'-notes.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({media:meta.媒体,notes},null,2)],{type:'application/json'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);dirty=false;counter()
+};
+el('load').onchange=async e=>{
+ try{const doc=JSON.parse(await e.target.files[0].text());
+ const ids=new Set(rows.map(r=>r.编号));
+ if(doc.media!==meta.媒体||!doc.notes||Object.entries(doc.notes).some(([id,t])=>!ids.has(id)||typeof t!=='string'))throw Error();
+ notes={...doc.notes,...notes};show(current)
+ }catch{el('info').textContent='笔记不属于本片或格式无效'}
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+lookup();show(first);tick()
+}
+</script></html>

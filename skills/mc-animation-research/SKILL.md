@@ -7,6 +7,8 @@ metadata:
 
 # MC Animation Reference Research
 
+已安装同级 [mc-shot-atlas](../mc-shot-atlas/SKILL.md) 时，按编号或秒数查询[逐镜库](../mc-shot-atlas/references/index.md)。逐镜研究先用相邻窗口回看动作和入出点，保留时间轴、画面依据和未证项。自动标签只作检索线索。
+
 Build a reusable reference card for each work. The card must let a creator learn how the work creates an effect without copying its plot.
 
 ## 从播放页进入故事

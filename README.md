@@ -1,5 +1,21 @@
 # MC Animation Skills
 
+## 按镜号研究整部片
+
+[打开 20 部逐镜目录](skills/mc-shot-atlas/references/index.md) · [查看核验范围](skills/mc-shot-atlas/references/method.md) · [用自己的剧本试排](skills/mc-shot-atlas/references/practice.md)
+
+21 个媒体共约 9 小时 16 分钟。新版沿完整时间轴给出 13,041 个候选区间，关联 530 段剧情节拍和 95 章。1,873 个区间带有局部或跨镜观察。其余画面标签以测量和分类为主，未完成逐镜连续观看。既有 80 组关键镜头可继续作专题入门。
+
+> $mc-shot-atlas 找到 W19 约 164 秒的镜头，连看前后，判断哪些可能是一次连续抬手。解释观众为什么紧张，再帮我给原创短片试排节奏。
+
+在仓库根目录运行下列命令，打开生成的 review.html 再选择同名本地 MP4，即可按镜循环、慢放及导出复核笔记。没有原片也能浏览文字表。
+
+```bash
+python3 skills/mc-shot-atlas/scripts/atlas.py W19 --at 164 --around 3
+python3 skills/mc-shot-atlas/scripts/atlas.py W19 --at 164 --player review.html
+python3 scripts/check_atlas.py
+```
+
 一套面向新手创作者的 Minecraft 动画研究、原创编剧和制作工作流。它把参考视频拆成可以复用的创作方法，而不是复制任何一部作品的剧情。
 
 ## 第一条动画从这里开始
@@ -40,10 +56,11 @@ python3 skills/mc-animation-storytelling/scripts/draft.py ../film-v1/story-bible
 - 让每个章节、节拍和镜头都能被替换、重排和回归验证。
 - 在效果不足时，知道应该改题目、因果、节拍、镜头还是资产，而不是盲目增加特效。
 
-## 三个技能
+## 四个技能
 
 | 技能 | 适用场景 | 入口 |
 |---|---|---|
+| 逐镜拆解 | 按片、镜号、节拍或秒数检索，核查并迁移镜头节奏 | [逐镜技能](skills/mc-shot-atlas/SKILL.md) |
 | 制作总控 | 从参考研究走到可渲染的原创动画 | `skills/mc-animation-production/SKILL.md` |
 | 参考研究 | 逐视频建立证据卡、章节、节拍、镜头和节奏数据 | `skills/mc-animation-research/SKILL.md` |
 | 剧情与叙事 | 选题、故事架构、章节、拍点、结尾和改稿 | `skills/mc-animation-storytelling/SKILL.md` |
