@@ -71,6 +71,8 @@ description: Query Minecraft animation references by work W01–W20, split part,
 - [W10P1-b27.md](references/W10P1-b27.md)　S2055–S2133 多镜头组合、黑场与巨龙登场迁移模板
 - [W10P1-b28.md](references/W10P1-b28.md)　S2134–S2212 彩色故障叠层、10 秒长镜与光束分割迁移模板
 - [W10P1-b31.md](references/W10P1-b31.md)　S2371–S2437 片尾长区间、白闪过曝与滚动署名迁移模板
+- [W10P1-b25.md](references/W10P1-b25.md)　S1897–S1975 多段区间、疑叠化转场与同镜头跨区间迁移模板
+- [W10P1-b30.md](references/W10P1-b30.md)　S2292–S2370 内部切换、白闪渐白与全黑渐亮迁移模板
 - [W10P1-b02.md](references/W10P1-b02.md)　S0080–S0158 湖面抵达、暗厅长镜与炮击极短镜迁移模板
 - [W10P1-b03.md](references/W10P1-b03.md)　S0159–S0237 火场开场、白狼扑入与多镜头硬切迁移模板
 - [W10P1-b05.md](references/W10P1-b05.md)　S0317–S0395 猪灵开场、广场横摇与树顶跃下迁移模板
