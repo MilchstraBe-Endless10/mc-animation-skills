@@ -62,6 +62,7 @@ description: Query Minecraft animation references by work W01–W20, split part,
 - [W10P1-b10.md](references/W10P1-b10.md)　S0712–S0790 俯拍倒地、翼状敌人与正反打对峙迁移模板
 - [W10P1-b12.md](references/W10P1-b12.md)　S0870–S0948 极短特写、变身与发光武器迁移模板
 - [W10P1-b19.md](references/W10P1-b19.md)　S1423–S1501 石室电弧、发光眼变色与飞艇远景迁移模板
+- [W10P1-b20.md](references/W10P1-b20.md)　S1502–S1580 熔岩龙扑击、光柱渐隐与飞艇长镜迁移模板
 - [W10P1-b02.md](references/W10P1-b02.md)　S0080–S0158 湖面抵达、暗厅长镜与炮击极短镜迁移模板
 - [W10P1-b03.md](references/W10P1-b03.md)　S0159–S0237 火场开场、白狼扑入与多镜头硬切迁移模板
 - [W10P1-b05.md](references/W10P1-b05.md)　S0317–S0395 猪灵开场、广场横摇与树顶跃下迁移模板
