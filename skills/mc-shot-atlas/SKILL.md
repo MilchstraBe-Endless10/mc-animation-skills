@@ -125,6 +125,10 @@ description: Query Minecraft animation references by work W01–W20, split part,
 - [W15P1-b01.md](references/W15P1-b01.md)　S0001–S0079 片头全黑渐显、叠化长区间与三连极短镜迁移模板
 - [W15P1-b02.md](references/W15P1-b02.md)　S0080–S0158 多次硬切、长黑场题记画框与叠化白闪迁移模板
 - [W15P1-b03.md](references/W15P1-b03.md)　S0159–S0182 同镜头运动峰值、甩镜与未完待续黑场迁移模板
+- [W16P1-b01.md](references/W16P1-b01.md)　S0001–S0079 去色彩色交替、品红粒子爆闪与紫色法阵迁移模板
+- [W16P1-b02.md](references/W16P1-b02.md)　S0080–S0158 白亮过渡、甩镜与品红粒子迁移模板
+- [W16P1-b03.md](references/W16P1-b03.md)　S0159–S0237 全黑长镜、码头快切段与极短镜迁移模板
+- [W16P1-b04.md](references/W16P1-b04.md)　S0238–S0299 区间内硬切叠化、白场过渡与未完待续迁移模板
 - [W10P1-b02.md](references/W10P1-b02.md)　S0080–S0158 湖面抵达、暗厅长镜与炮击极短镜迁移模板
 - [W10P1-b03.md](references/W10P1-b03.md)　S0159–S0237 火场开场、白狼扑入与多镜头硬切迁移模板
 - [W10P1-b05.md](references/W10P1-b05.md)　S0317–S0395 猪灵开场、广场横摇与树顶跃下迁移模板
