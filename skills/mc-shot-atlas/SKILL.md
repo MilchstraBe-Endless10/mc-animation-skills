@@ -154,6 +154,8 @@ description: Query Minecraft animation references by work W01–W20, split part,
 - [W18P1-b16.md](references/W18P1-b16.md)　S1186–S1264 强闪橙色粒子爆炸、真人城市实拍与快切段迁移模板
 - [W18P1-b17.md](references/W18P1-b17.md)　S1265–S1343 多切点短镜头、甩镜近黑与特写闪切迁移模板
 - [W18P1-b18.md](references/W18P1-b18.md)　S1344–S1406 红橙圆环硬切、片尾名单与 WATCH NEXT 迁移模板
+- [W19P1-b01.md](references/W19P1-b01.md)　S0001–S0079 闭眼长镜、长近景与运动模糊极短镜迁移模板
+- [W19P1-b02.md](references/W19P1-b02.md)　S0080–S0110 署名叠字彩蛋、甩镜运动模糊与极短镜迁移模板
 - [W10P1-b02.md](references/W10P1-b02.md)　S0080–S0158 湖面抵达、暗厅长镜与炮击极短镜迁移模板
 - [W10P1-b03.md](references/W10P1-b03.md)　S0159–S0237 火场开场、白狼扑入与多镜头硬切迁移模板
 - [W10P1-b05.md](references/W10P1-b05.md)　S0317–S0395 猪灵开场、广场横摇与树顶跃下迁移模板
