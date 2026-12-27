@@ -74,6 +74,22 @@ description: Query Minecraft animation references by work W01–W20, split part,
 - [W10P1-b25.md](references/W10P1-b25.md)　S1897–S1975 多段区间、疑叠化转场与同镜头跨区间迁移模板
 - [W10P1-b30.md](references/W10P1-b30.md)　S2292–S2370 内部切换、白闪渐白与全黑渐亮迁移模板
 - [W10P1-b21.md](references/W10P1-b21.md)　S1581–S1659 黑场发光眼爆白、18 秒长镜甩镜与三连极短近景迁移模板
+- [W11P1-b01.md](references/W11P1-b01.md)　S0001–S0079 片名渐显、署名叠字与极短剪影迁移模板
+- [W11P1-b02.md](references/W11P1-b02.md)　S0080–S0158 粒子爆发转白屏、黑场与标题卡迁移模板
+- [W11P1-b03.md](references/W11P1-b03.md)　S0159–S0237 高频故障闪切、燃烧村庄转黑龙与极短镜迁移模板
+- [W11P1-b04.md](references/W11P1-b04.md)　S0238–S0316 硬切白闪、标题卡与极短异空间空镜迁移模板
+- [W11P1-b05.md](references/W11P1-b05.md)　S0317–S0395 白色剪影闪帧、三段标题卡与叠化过渡迁移模板
+- [W11P1-b06.md](references/W11P1-b06.md)　S0396–S0474 红厅渐黑、雪地渐显与标题卡迁移模板
+- [W11P1-b08.md](references/W11P1-b08.md)　S0554–S0632 内部硬切、纯黑场与标题卡迁移模板
+- [W11P1-b09.md](references/W11P1-b09.md)　S0633–S0711 多镜头长区间、白场黑场与极短镜连拍迁移模板
+- [W11P1-b11.md](references/W11P1-b11.md)　S0791–S0869 全黑渐亮、标题卡与白闪极短镜迁移模板
+- [W11P1-b12.md](references/W11P1-b12.md)　S0870–S0948 全黑淡入、渐变过渡与路牌文字迁移模板
+- [W11P1-b13.md](references/W11P1-b13.md)　S0949–S1027 全黑、黑场淡入标题卡与末影龙切点迁移模板
+- [W11P1-b14.md](references/W11P1-b14.md)　S1028–S1106 白闪爆炸、长镜交战与连续极短镜迁移模板
+- [W11P1-b15.md](references/W11P1-b15.md)　S1107–S1185 长渐黑、白闪全景切换与多景别切换迁移模板
+- [W11P1-b16.md](references/W11P1-b16.md)　S1186–S1264 多段变化、全黑与光团爆发迁移模板
+- [W11P1-b17.md](references/W11P1-b17.md)　S1265–S1343 全黑渐亮、红色异空间与发光粒子迁移模板
+- [W11P1-b18.md](references/W11P1-b18.md)　S1344–S1422 缓慢叠化、全黑标题卡与重制版叠化迁移模板
 - [W10P1-b02.md](references/W10P1-b02.md)　S0080–S0158 湖面抵达、暗厅长镜与炮击极短镜迁移模板
 - [W10P1-b03.md](references/W10P1-b03.md)　S0159–S0237 火场开场、白狼扑入与多镜头硬切迁移模板
 - [W10P1-b05.md](references/W10P1-b05.md)　S0317–S0395 猪灵开场、广场横摇与树顶跃下迁移模板
