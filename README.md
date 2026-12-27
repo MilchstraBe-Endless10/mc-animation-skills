@@ -62,6 +62,10 @@ python3 skills/mc-animation-storytelling/scripts/draft.py ../film-v1/story-bible
 - 让每个章节、节拍和镜头都能被替换、重排和回归验证。
 - 在效果不足时，知道应该改题目、因果、节拍、镜头还是资产，而不是盲目增加特效。
 
+## 制作流程
+
+完整流程、完成标准和当前进度见[制作流程](PROCESS.md)。
+
 ## 四个技能
 
 | 技能 | 适用场景 | 入口 |
