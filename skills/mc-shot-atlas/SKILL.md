@@ -136,6 +136,24 @@ description: Query Minecraft animation references by work W01–W20, split part,
 - [W17P1-b05.md](references/W17P1-b05.md)　S0317–S0395 连续变形、俯拍长镜与硬切快切迁移模板
 - [W17P1-b06.md](references/W17P1-b06.md)　S0396–S0474 诡域字卡、红橙像素云团与白闪黑白画面迁移模板
 - [W17P1-b07.md](references/W17P1-b07.md)　S0475–S0543 亮闪硬切、近黑翻页与片尾迁移模板
+- [W18P1-b01.md](references/W18P1-b01.md)　S0001–S0079 赞助者字卡、火环点燃与全黑渐显迁移模板
+- [W18P1-b02.md](references/W18P1-b02.md)　S0080–S0158 机甲硬切、极短区间与长远景迁移模板
+- [W18P1-b03.md](references/W18P1-b03.md)　S0159–S0237 甩镜转暗色山脊、红色发光竖条与极短镜迁移模板
+- [W18P1-b04.md](references/W18P1-b04.md)　S0238–S0316 内部硬切、三连极短镜与黑甲红眼插入迁移模板
+- [W18P1-b05.md](references/W18P1-b05.md)　S0317–S0395 长镜上摇、火球膨胀与橙黄光剑迁移模板
+- [W18P1-b06.md](references/W18P1-b06.md)　S0396–S0474 连续快动作交锋、火光退去与渐暗迁移模板
+- [W18P1-b07.md](references/W18P1-b07.md)　S0475–S0553 长镜、白粉闪帧与橙色圆环成形迁移模板
+- [W18P1-b08.md](references/W18P1-b08.md)　S0554–S0632 传送门渐隐、圆环点亮与告示牌文字迁移模板
+- [W18P1-b09.md](references/W18P1-b09.md)　S0633–S0711 暗场渐亮、强光爆闪与青蓝发光刃迁移模板
+- [W18P1-b10.md](references/W18P1-b10.md)　S0712–S0790 暗色火殿硬切、极短镜与快动作多画面迁移模板
+- [W18P1-b11.md](references/W18P1-b11.md)　S0791–S0869 区间内硬切爆闪、暗室转火光与粉红折角插镜迁移模板
+- [W18P1-b12.md](references/W18P1-b12.md)　S0870–S0948 圆环变色熄灭、长移镜与橙红光束爆炸迁移模板
+- [W18P1-b13.md](references/W18P1-b13.md)　S0949–S1027 发光板点亮、色调突变与夜晚村庄追逐迁移模板
+- [W18P1-b14.md](references/W18P1-b14.md)　S1028–S1106 区间内硬切、橙红光束与招牌文字迁移模板
+- [W18P1-b15.md](references/W18P1-b15.md)　S1107–S1185 爆炸爆闪、快切段与震动镜头迁移模板
+- [W18P1-b16.md](references/W18P1-b16.md)　S1186–S1264 强闪橙色粒子爆炸、真人城市实拍与快切段迁移模板
+- [W18P1-b17.md](references/W18P1-b17.md)　S1265–S1343 多切点短镜头、甩镜近黑与特写闪切迁移模板
+- [W18P1-b18.md](references/W18P1-b18.md)　S1344–S1406 红橙圆环硬切、片尾名单与 WATCH NEXT 迁移模板
 - [W10P1-b02.md](references/W10P1-b02.md)　S0080–S0158 湖面抵达、暗厅长镜与炮击极短镜迁移模板
 - [W10P1-b03.md](references/W10P1-b03.md)　S0159–S0237 火场开场、白狼扑入与多镜头硬切迁移模板
 - [W10P1-b05.md](references/W10P1-b05.md)　S0317–S0395 猪灵开场、广场横摇与树顶跃下迁移模板
