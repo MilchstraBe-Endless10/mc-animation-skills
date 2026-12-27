@@ -45,6 +45,7 @@ description: Query Minecraft animation references by work W01–W20, split part,
 - [W08P1-b02.md](references/W08P1-b02.md)　S0082–S0162 旧照线索、物品墙换景与闪切段迁移模板
 - [W08P1-b06.md](references/W08P1-b06.md)　S0406–S0486 归乡、工作台造物与片尾名单迁移模板
 - [W08P1-sound.md](references/W08P1-sound.md)　W08 声音卡：响度、ASR 分段与机器边界
+- [W09P1-sound.md](references/W09P1-sound.md)　W09 声音卡：响度、ASR 分段与机器边界
 - [W04-sound.md](references/W04-sound.md)　W04 声音卡：响度、ASR 结果与未核项
 ## 先区分证据
 
