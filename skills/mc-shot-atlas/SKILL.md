@@ -56,6 +56,7 @@ description: Query Minecraft animation references by work W01–W20, split part,
 - [W09P1-b09.md](references/W09P1-b09.md)　S0625–S0702 白色光柱、暗室异变与蓝色闪电迁移模板
 - [W09P1-b10.md](references/W09P1-b10.md)　S0703–S0774 太空爆炸、绿色村庄与片尾名单迁移模板
 - [W09P1-sound.md](references/W09P1-sound.md)　W09 声音卡：响度、ASR 分段与机器边界
+- [W10P1-sound.md](references/W10P1-sound.md)　W10 声音卡：响度、ASR 分段与机器边界
 - [W04-sound.md](references/W04-sound.md)　W04 声音卡：响度、ASR 结果与未核项
 ## 先区分证据
 
