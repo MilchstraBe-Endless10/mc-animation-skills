@@ -137,6 +137,7 @@ description: Query Minecraft animation references by work W01–W20, split part,
 - [W10P1-b09.md](references/W10P1-b09.md)　S0633–S0711 红砖室反应、熔岩场骑乘者与群像迁移模板
 - [W10P1-sound.md](references/W10P1-sound.md)　W10 声音卡：响度、ASR 分段与机器边界
 - [W12P1-sound.md](references/W12P1-sound.md)　W12 声音卡：响度、中文 ASR 分段与机器边界
+- [W11P1-sound.md](references/W11P1-sound.md)　W11 声音卡：响度、英文歌词/对白 ASR 分段与机器边界
 - [W04-sound.md](references/W04-sound.md)　W04 声音卡：响度、ASR 结果与未核项
 ## 先区分证据
 
