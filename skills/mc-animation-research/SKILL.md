@@ -37,6 +37,10 @@ For every video, complete the fields below (the full repository includes templat
 - measured pacing and any uncertainty
 - transferable functions and a list of elements that must not be copied
 
+## 声音
+
+声音单独做卡，按[声音维度流程](references/sound.md)把信号、ASR 假说、烧录字幕和人工听辨分开。ASR 不等于听辨，响度不等于听辨。
+
 ## Coverage
 
 分别记录入口、试播、字幕或简介、视觉区间与方式、声音与跨版本证据。历史记录和本次观察分列。仅页面播放记为试播，采样只记对应区间。音量不证明听辨。查不到的证据标待核，不据此升级整片。
