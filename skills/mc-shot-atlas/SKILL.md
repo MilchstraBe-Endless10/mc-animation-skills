@@ -119,6 +119,9 @@ description: Query Minecraft animation references by work W01–W20, split part,
 - [W12P1-b05.md](references/W12P1-b05.md)　S0317–S0395 爆炸黑场、紫色粒子爆发与标题卡迁移模板
 - [W12P1-b06.md](references/W12P1-b06.md)　S0396–S0474 渐黑片名字卡、极短镜与粉色光束爆炸迁移模板
 - [W12P1-b07.md](references/W12P1-b07.md)　S0475–S0548 粉白爆闪、霓虹字牌与片尾蓝天片名卡迁移模板
+- [W13P1-b01.md](references/W13P1-b01.md)　S0001–S0079 任务完成失败字卡、标题卡与时钟跳字迁移模板
+- [W13P1-b02.md](references/W13P1-b02.md)　S0080–S0158 早会结束字卡、时间卡与虹膜收束迁移模板
+- [W13P1-b03.md](references/W13P1-b03.md)　S0159–S0214 硬切运动模糊、暂停图标与圆形遮罩收束迁移模板
 - [W10P1-b02.md](references/W10P1-b02.md)　S0080–S0158 湖面抵达、暗厅长镜与炮击极短镜迁移模板
 - [W10P1-b03.md](references/W10P1-b03.md)　S0159–S0237 火场开场、白狼扑入与多镜头硬切迁移模板
 - [W10P1-b05.md](references/W10P1-b05.md)　S0317–S0395 猪灵开场、广场横摇与树顶跃下迁移模板
