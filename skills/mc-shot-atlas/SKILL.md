@@ -108,6 +108,9 @@ description: Query Minecraft animation references by work W01–W20, split part,
 - [W11P1-b31.md](references/W11P1-b31.md)　S2371–S2449 雪地战场硬切下界、连续无字幕光效与对话场景迁移模板
 - [W11P1-b33.md](references/W11P1-b33.md)　S2529–S2607 城堡远景硬切、爆闪极短镜与标志标题卡迁移模板
 - [W11P1-b37.md](references/W11P1-b37.md)　S2845–S2923 白青光团、闪帧与区间内硬切迁移模板
+- [W11P1-b34.md](references/W11P1-b34.md)　S2608–S2686 议事厅问号、缓慢叠化与传送门亮起迁移模板
+- [W11P1-b35.md](references/W11P1-b35.md)　S2687–S2765 火球火环极短镜、黑场发光矩形与免责声明字卡迁移模板
+- [W11P1-b36.md](references/W11P1-b36.md)　S2766–S2844 长全景、白蓝过曝闪光与强闪光转场迁移模板
 - [W10P1-b02.md](references/W10P1-b02.md)　S0080–S0158 湖面抵达、暗厅长镜与炮击极短镜迁移模板
 - [W10P1-b03.md](references/W10P1-b03.md)　S0159–S0237 火场开场、白狼扑入与多镜头硬切迁移模板
 - [W10P1-b05.md](references/W10P1-b05.md)　S0317–S0395 猪灵开场、广场横摇与树顶跃下迁移模板
