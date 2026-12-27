@@ -129,6 +129,13 @@ description: Query Minecraft animation references by work W01–W20, split part,
 - [W16P1-b02.md](references/W16P1-b02.md)　S0080–S0158 白亮过渡、甩镜与品红粒子迁移模板
 - [W16P1-b03.md](references/W16P1-b03.md)　S0159–S0237 全黑长镜、码头快切段与极短镜迁移模板
 - [W16P1-b04.md](references/W16P1-b04.md)　S0238–S0299 区间内硬切叠化、白场过渡与未完待续迁移模板
+- [W17P1-b01.md](references/W17P1-b01.md)　S0001–S0079 区间内硬切、红点异常与题签反相迁移模板
+- [W17P1-b02.md](references/W17P1-b02.md)　S0080–S0158 档案字卡、连续极短候选区间与物件特写迁移模板
+- [W17P1-b03.md](references/W17P1-b03.md)　S0159–S0237 明暗硬切、深夜潜入大字卡与极短近景迁移模板
+- [W17P1-b04.md](references/W17P1-b04.md)　S0238–S0316 暗室亮门指示、红色生物快切与连续移动镜头迁移模板
+- [W17P1-b05.md](references/W17P1-b05.md)　S0317–S0395 连续变形、俯拍长镜与硬切快切迁移模板
+- [W17P1-b06.md](references/W17P1-b06.md)　S0396–S0474 诡域字卡、红橙像素云团与白闪黑白画面迁移模板
+- [W17P1-b07.md](references/W17P1-b07.md)　S0475–S0543 亮闪硬切、近黑翻页与片尾迁移模板
 - [W10P1-b02.md](references/W10P1-b02.md)　S0080–S0158 湖面抵达、暗厅长镜与炮击极短镜迁移模板
 - [W10P1-b03.md](references/W10P1-b03.md)　S0159–S0237 火场开场、白狼扑入与多镜头硬切迁移模板
 - [W10P1-b05.md](references/W10P1-b05.md)　S0317–S0395 猪灵开场、广场横摇与树顶跃下迁移模板
