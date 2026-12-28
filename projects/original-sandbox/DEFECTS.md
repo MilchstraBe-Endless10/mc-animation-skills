@@ -34,6 +34,11 @@
 
 | SCRIPT-025 | P2 | REV-211-001–008 / REV-200 文档残留 | must-not-copy 仍写城边任务卡；episode-outline「没有按」；opening-gap 种子量词；screenplay 10 处「傍晚」；anti-copy W20 归属；assets 标题缩写；CSV 断言缺每拍有镜/字段非空；P2 状态表述 | 第二轮复核后的文档残留 | 删除 must-not-copy 城边任务卡；改「没有阻止」；改「一颗发光的种子」；10 处「傍晚」改「任务塔熄灯前」；W20 改 assets/W20；补全 assets 标题；补 CSV 断言；更新 P2 状态与 SCRIPT-025 | `rg` 检查、`validate_project.py`、`check_library.py` PASS | FIXED |
 
+
+| SCRIPT-026 | P2 | REV-INDEP-001 | 发光种子术语在脚本文件间漂移（「创造模式种子」/「创造种子」/「发光种子」混用） | 阶段 2 复核后的术语未全量回填 | 统一使用可见脚本用语「发光种子」，同步 beat-sheet、opening-gap、causal-engine、story-bible、episode-outline、must-not-copy、anti-copy-review | `rg "创造模式种子|创造种子" projects/original-sandbox` 无命中；全文回读 | FIXED |
+| SCRIPT-027 | P2 | REV-INDEP-002 | `anti-copy-review.md` 顶部仍只列 `SCRIPT-001`–`SCRIPT-024`，与项目台账已登记到 SCRIPT-025 不一致 | 新一轮文档残留未更新反复制摘要 | 顶部范围更新为 `SCRIPT-001`–`SCRIPT-028`，覆盖本轮登记项 | `rg "SCRIPT-001.*SCRIPT-024" projects/original-sandbox/anti-copy-review.md` 无命中；全文回读 | FIXED |
+| SCRIPT-028 | P2 | REV-INDEP-003 | B012 声称任务卡显示「按下完成，城市永远 100%」，但 S024 与剧本未给出该可见证据 | beat-sheet 新增信息未同步到 shot-list/screenplay | 在 S024 的 entry/effect 写入任务卡，并在 screenplay S024 显式写出同一文字 | `rg "按下完成，城市永远 100%" projects/original-sandbox/{beat-sheet.csv,shot-list.csv,screenplay.md}` 三处命中；CSV/编号回归 | FIXED |
+
 ## 当前未关闭项
 
 - 无 P0/P1 未关闭。
