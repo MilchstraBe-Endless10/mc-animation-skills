@@ -56,7 +56,7 @@
 > 本节不删除下方历史快照；它用于避免把旧文案误当成当前状态。
 
 - 参考研究：`REFERENCE_RESEARCH_COMPLETE`（20/20 画面连续覆盖、13,041/13,041 区间、21 张机器声音卡，声音边界仍按机器证据记录）。
-- 原创脚本：`SCRIPT_DEVELOPMENT_COMPLETE`（项目包 `projects/original-sandbox/` 已写入意图、标题、开场缺口、因果引擎、章节接力、故事圣经、章节大纲、19 拍、42 镜、剧本、反复制审查、`DEFECTS.md` 与 `SCRIPT-ACCEPTANCE.md`；第一轮 3 份审查报告发现 1 P0 / 8 P1 / 若干 P2，第二轮 212/211/200 复核无 P0/P1，剩余 P2 已修复；共登记 `SCRIPT-001`–`SCRIPT-025` 全部 FIXED；结构校验 PASS；最终提交见本轮提交）。
+- 原创脚本：`SCRIPT_DEVELOPMENT_COMPLETE`（项目包 `projects/original-sandbox/` 已写入意图、标题、开场缺口、因果引擎、章节接力、故事圣经、章节大纲、19 拍、42 镜、剧本、反复制审查、`DEFECTS.md` 与 `SCRIPT-ACCEPTANCE.md`；第一轮 3 份审查报告发现 1 P0 / 8 P1 / 若干 P2，第二轮 212/211/200 复核无 P0/P1，剩余 P2 已修复；共登记 `SCRIPT-001`–`SCRIPT-025` 全部 FIXED；结构校验 PASS；最终提交 `6a6a3ce`）。
 - 原创制作：`ORIGINAL_PRODUCTION_NOT_STARTED`（没有用户项目的场景、模型、资产、动画、动态分镜、渲染和成片审片证据）。
 - 跨平台：`NOT_STARTED`（缺少抖音源，不得宣称已完成）。
 - 项目总状态：`PROJECT_COMPLETE=NO`。
