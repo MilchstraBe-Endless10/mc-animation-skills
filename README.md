@@ -10,7 +10,9 @@
 
 [打开 20 部逐镜目录](skills/mc-shot-atlas/references/index.md) · [查看核验范围](skills/mc-shot-atlas/references/method.md) · [用自己的剧本试排](skills/mc-shot-atlas/references/practice.md)
 
-21 个媒体共约 9 小时 16 分钟。新版沿完整时间轴给出 13,041 个候选区间，关联 530 段剧情节拍和 95 章。1,873 个区间带有局部或跨镜观察。其余画面标签以测量和分类为主，未完成逐镜连续观看。既有 80 组关键镜头可继续作专题入门。
+> **历史快照（2026-12-21，仅供追溯）**：下面这段是旧版候选库口径，不代表当前进度。当前参考研究状态为 `REFERENCE_RESEARCH_COMPLETE`：21 个媒体、13,041/13,041 个区间已连续覆盖、963,444 帧；详见 [STATUS.md](STATUS.md) 与 [progress.md](skills/mc-shot-atlas/references/progress.md)。
+
+21 个媒体共约 9 小时 16 分钟。新版沿完整时间轴给出 13,041 个候选区间，关联 530 段剧情节拍和 95 章。旧版当时记录 1,873 个区间带有局部或跨镜观察，其余画面标签以测量和分类为主，当时未完成逐镜连续观看；该口径已被 20/20 连续覆盖取代。既有 80 组关键镜头可继续作专题入门。
 
 > $mc-shot-atlas 找到 W19 约 164 秒的镜头，连看前后，判断哪些可能是一次连续抬手。解释观众为什么紧张，再帮我给原创短片试排节奏。
 
@@ -26,7 +28,7 @@ python3 scripts/check_atlas.py
 
 ## 第一条动画从这里开始
 
-**[20 部作品和 20 个原创短片 · 按想练的效果选](./skills/mc-animation-storytelling/references/catalog.md)**　每个编号都有选题思路、剧情方案、故事架构、分章节拍、关键镜头和可改写的独立样稿。
+**[20 部参考作品与 20 个原创练习方案 · 按想练的效果选](./skills/mc-animation-storytelling/references/catalog.md)**　每个编号都有选题思路、剧情方案、故事架构、分章节拍、关键镜头和可改写的独立样稿。
 
 第一次建议做 [W19《这份工作只需要点头吗》](./skills/mc-animation-storytelling/assets/W19.md)。一个摊位、两个角色、三次上盘，24 秒能试出喜剧节奏。第三次保留前两次的正面构图，但点头只做一半。先拿方块摆出这个停顿，能看懂再做表情。想知道为什么这样拍，读[参考片的身份误会怎样升级](./skills/mc-animation-storytelling/references/works/W19.md)。
 
