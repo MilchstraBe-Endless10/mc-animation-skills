@@ -519,3 +519,11 @@ https://github.com/MilchstraBe-Endless10/mc-animation-skills/blob/main/docs/MC-A
 - 任何 GitHub/工具/媒体不可用：记录限制和替代方案，不伪造完成。
 
 本文件要求 Agent 完成真实、可追溯的脚本与内容设计，而不是用“做一个视频”掩盖项目还缺少的决策、因果和验证。
+
+
+## 12. Agent 模型与工具边界
+
+- 本项目的执行 Agent、专项审查 Agent 和总审查 Agent，优先使用用户指定的 **GPT-6.2 Astra Ultra**；如果运行环境无法提供该模型，必须如实报告实际模型，不得假称已使用。
+- **禁止使用 DeepSeek Harness 插件或 Relay** 处理本项目；不得因为等待、排队或认证失败而切换到该工具。
+- 可以使用 GitHub、仓库脚本和本地受控环境完成证据读取与校验，但所有外部工具调用仍须写入执行报告。
+- 不把某个工具能返回 `PASS` 当成语义已经正确；工具结果必须和文件证据、Agent 审查结果一起判断。
