@@ -7,7 +7,8 @@
 - **任务书分支提交**：`d051cbe3fc2f97c5037e0e8bf37699b29a43405c`（`docs/mc-animation-execution-prompt-20261228`）
 - **工作分支**：`script/mc-animation-original-20261228`
 - **第一轮审查提交**：`9679c22749e862013e87b4998fa4876a0c867291`
-- **本轮修复提交**：`aafa54f2b4bf42c9dbc2150c3ddba9c2ea90fee1`（修复 SCRIPT-001–018）；后续 P2 修复见最终提交
+- **本轮修复提交**：`aafa54f2b4bf42c9dbc2150c3ddba9c2ea90fee1`（修复 SCRIPT-001–018）
+- **最终提交**：`b8f017a4b131cc52a6d8e027ac12047b58a58cf0`（修复 SCRIPT-019–024 并定稿验收）
 
 ## 三层状态
 
