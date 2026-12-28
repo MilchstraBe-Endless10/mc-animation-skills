@@ -8,14 +8,15 @@
 - **工作分支**：`script/mc-animation-original-20261228`
 - **第一轮审查提交**：`9679c22749e862013e87b4998fa4876a0c867291`
 - **本轮修复提交**：`aafa54f2b4bf42c9dbc2150c3ddba9c2ea90fee1`（修复 SCRIPT-001–018）
-- **最终提交**：`6a6a3ce5c96d4ef1a2e9250ca6038daadb12ba2a`（修复 SCRIPT-019–025 并定稿验收）
+- **前一轮最终提交**：`6a6a3ce5c96d4ef1a2e9250ca6038daadb12ba2a`（修复 SCRIPT-019–025 并定稿验收）
+- **本次独立审查修复提交**：`AUDIT_FINAL_SHA_PENDING`（修复 SCRIPT-026–028；最终 SHA 以本次报告回读为准）
 
 ## 三层状态
 
 | 层 | 状态 | 依据 |
 |---|---|---|
 | 参考研究 | `REFERENCE_RESEARCH_COMPLETE` | 20/20 画面连续覆盖、13,041/13,041 区间、963,444 帧、21 张机器声音卡；`check_visual.py`、`check_atlas.py` PASS。只代表参考层。 |
-| 原创脚本 | `SCRIPT_DEVELOPMENT_COMPLETE` | 第一轮审查发现 P0/P1/P2，已全部修复并登记 `SCRIPT-001`–`SCRIPT-018`；第二轮独立审查（212）对 `aafa54f` 复核无 P0/P1，剩余 6 项 P2 已修复并登记 `SCRIPT-019`–`SCRIPT-024`；第二轮 211/200 复核的文档残留已登记 `SCRIPT-025` 并修复；结构校验 PASS。 |
+| 原创脚本 | `SCRIPT_DEVELOPMENT_COMPLETE` | 第一轮审查发现 P0/P1/P2，已全部修复并登记 `SCRIPT-001`–`SCRIPT-018`；第二轮独立审查（212）对 `aafa54f` 复核无 P0/P1，剩余 6 项 P2 已修复并登记 `SCRIPT-019`–`SCRIPT-024`；第二轮 211/200 复核的文档残留已登记 `SCRIPT-025` 并修复；本次独立审查又登记 `SCRIPT-026`–`SCRIPT-028` 并已最小修复；结构/时间/字段回归 PASS。 |
 | 原创制作 | `ORIGINAL_PRODUCTION_NOT_STARTED` | 未建模、未搭场景、未做动画、未渲染、未做动态分镜。 |
 | 项目总状态 | `PROJECT_COMPLETE=NO` | 原创制作未开始；跨平台维度 `NOT_STARTED`（无抖音源）。 |
 
@@ -96,9 +97,10 @@ PY
 | SCRIPT-001–018 | 第一轮审查发现的反复制、数值、连续性、状态、文档问题 | `FIXED` | 详见 `DEFECTS.md`；`validate_project.py`、`check_library.py` PASS |
 | SCRIPT-019–024 | 第二轮 212 复核发现的 6 项 P2（S020 重复台词、城边任务卡、S005 任务扣、机位字段、story_job、文档回填） | `FIXED` | 详见 `DEFECTS.md`；`validate_project.py`、`check_library.py` PASS |
 | SCRIPT-025 | 第二轮 211/200 复核发现的文档残留（must-not-copy 任务卡、傍晚、种子量词、assets 标题、W20 归属、CSV 断言、P2 状态） | `FIXED` | 详见 `DEFECTS.md`；`validate_project.py`、`check_library.py` PASS |
+| SCRIPT-026–028 | 本次独立审查发现的术语漂移、反复制摘要范围残留、B012 任务卡证据未落到 S024/剧本 | `FIXED` | 详见 `DEFECTS.md`；独立 `rg`、CSV/时间/字段回归 PASS |
 
 - 当前未关闭 P0/P1：无。
-- 当前未关闭 P2：无（SCRIPT-010–025 已修复；动态分镜阶段如发现新节奏/可读性问题，按阶段 7 重新登记）。
+- 当前未关闭 P2：无（SCRIPT-010–028 已修复；动态分镜阶段如发现新节奏/可读性问题，按阶段 7 重新登记）。
 
 ## 第一轮审查记录（5.2 格式）
 
