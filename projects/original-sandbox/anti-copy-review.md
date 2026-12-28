@@ -6,7 +6,7 @@
   - 仓库练习样例：`skills/mc-animation-storytelling/assets/W01.md`–`W20.md`（与参考作品分开对照）
   - 本片功能抽取：`reference-functions.md`；不可复制清单：`must-not-copy.md`
 - **审查日期**：2026-12-28
-- **结论**：六项测试全部 PASS；无未处理 FAIL；无未关闭 P0/P1。审查中发现的 P1/P2 已登记为 `SCRIPT-001`–`SCRIPT-018`（见 `DEFECTS.md`），全部 FIXED。
+- **结论**：六项测试全部 PASS；无未处理 FAIL；无未关闭 P0/P1。审查中发现的 P1/P2 已登记为 `SCRIPT-001`–`SCRIPT-024`（见 `DEFECTS.md`），全部 FIXED。
 
 ## 1. 换名测试
 

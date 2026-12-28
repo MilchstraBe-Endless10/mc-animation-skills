@@ -23,6 +23,13 @@
 | SCRIPT-017 | P2 | DEF-REVIEW-004/005 | 剧本与分镜台词/镜头头字段不一致；台词计数错误 | 分镜与剧本分别编辑 | S003 补台词；S019 补画外音；S021/S037 补完整台词；S013/S023/S027 补四字段镜头头；主题说明改「三句主题短句」 | `screenplay.md` 与 `shot-list.csv` 逐镜核对 | FIXED |
 | SCRIPT-018 | P2 | DEF-REVIEW-015 | must-not-copy 把 W14 误写为答卷/老师/印章 | 参考作品与练习样例混淆 | 按 works/W01–W20 重写；W14 改为箭伤/送人回家/门外持剑者/旧伤质疑/熔炉和食物 | `must-not-copy.md` 检查 | FIXED |
 
+| SCRIPT-019 | P2 | REV-IND-001 | S020 exit_state 写「老矩开口说这里曾是自由区」，但该句属于 S018，S020 无台词 | 复制了 S018 的台词到 S020 状态 | S020 exit_state 改为「画面回到现在，老矩站在空白区块边缘，风声回来」 | `shot-list.csv` S020、`screenplay.md` S020 检查 | FIXED |
+| SCRIPT-020 | P2 | REV-IND-002 | S042/B019/story-bible 说城边方块旁插着空白任务卡，但没有镜头显示卡从树屋台阶移到城边 | 道具位置跨镜未交代 | 删除「旁边插着空白任务卡」，只保留城边方块仍在原地；任务卡留在树屋台阶 | `shot-list.csv` S042、`beat-sheet.csv` B019、`story-bible.md`、`screenplay.md` 检查 | FIXED |
+| SCRIPT-021 | P2 | REV-IND-003 | S005 shot-list 未出现任务扣，B003/screenplay S005 有 | 分镜字段漏写 | S005 exit_state 与 effect_recipe 补「阿缺低头看胸前任务扣」 | `shot-list.csv` S005 检查 | FIXED |
+| SCRIPT-022 | P2 | REV-IND-004 | S013/S023/S027 camera_position 写「固定」，与 movement 重复 | 机位与运动混写 | 改为「手部」「花旁」「按钮」；screenplay 镜头头同步 | `shot-list.csv`/`screenplay.md` 镜头头检查 | FIXED |
+| SCRIPT-023 | P2 | REV-IND-005 | S015/S022/S028/S038 story_job 仍是物件/事件标签 | 职责短语未全部替换 | 改为「把空白拍成有内容的空间」「给选择一个不可逆的发现」「让系统说出代价」「让老矩用规则动作表达接受」；另统一 S003/S005/S007–S010/S012/S013/S023/S027 | `shot-list.csv` story_job 检查 | FIXED |
+| SCRIPT-024 | P2 | REV-006 | 验收文档未回填 aafa54f；DEFECTS SCRIPT-016/017 描述与当前字段不完全一致 | 文档滞后 | 回填 aafa54f；更新 SCRIPT-016/017 描述；登记 SCRIPT-019–024 | `SCRIPT-ACCEPTANCE.md`/`DEFECTS.md` 检查 | FIXED |
+
 ## 当前未关闭项
 
 - 无 P0/P1 未关闭。

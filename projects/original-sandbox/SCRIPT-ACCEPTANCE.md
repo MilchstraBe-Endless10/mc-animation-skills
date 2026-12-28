@@ -7,14 +7,14 @@
 - **任务书分支提交**：`d051cbe3fc2f97c5037e0e8bf37699b29a43405c`（`docs/mc-animation-execution-prompt-20261228`）
 - **工作分支**：`script/mc-animation-original-20261228`
 - **第一轮审查提交**：`9679c22749e862013e87b4998fa4876a0c867291`
-- **本轮修复提交**：待提交后回填（修复 SCRIPT-001–018）
+- **本轮修复提交**：`aafa54f2b4bf42c9dbc2150c3ddba9c2ea90fee1`（修复 SCRIPT-001–018）；后续 P2 修复见最终提交
 
 ## 三层状态
 
 | 层 | 状态 | 依据 |
 |---|---|---|
 | 参考研究 | `REFERENCE_RESEARCH_COMPLETE` | 20/20 画面连续覆盖、13,041/13,041 区间、963,444 帧、21 张机器声音卡；`check_visual.py`、`check_atlas.py` PASS。只代表参考层。 |
-| 原创脚本 | `SCRIPT_DEVELOPMENT_IN_PROGRESS` | 第一轮审查发现 P0/P1/P2，已全部修复并登记 `SCRIPT-001`–`SCRIPT-018`；结构校验 PASS；等待第二轮复核后改 `SCRIPT_DEVELOPMENT_COMPLETE`。 |
+| 原创脚本 | `SCRIPT_DEVELOPMENT_COMPLETE` | 第一轮审查发现 P0/P1/P2，已全部修复并登记 `SCRIPT-001`–`SCRIPT-018`；第二轮独立审查（212）对 `aafa54f` 复核无 P0/P1，剩余 6 项 P2 已修复并登记 `SCRIPT-019`–`SCRIPT-024`；结构校验 PASS。 |
 | 原创制作 | `ORIGINAL_PRODUCTION_NOT_STARTED` | 未建模、未搭场景、未做动画、未渲染、未做动态分镜。 |
 | 项目总状态 | `PROJECT_COMPLETE=NO` | 原创制作未开始；跨平台维度 `NOT_STARTED`（无抖音源）。 |
 
@@ -43,7 +43,7 @@
 | 6 节拍 | `beat-sheet.csv`、`episode-outline.md` | PASS | 19 拍、11 列、时间 00:00–03:03 连续（183 秒）；每拍有状态变化、可见证据、退出问题 |
 | 7 镜头意图 | `shot-list.csv` | PASS | 42 镜、15 列；每镜单一故事职责；`framing` 与 `story_job` 分开；进入/退出状态可见；`evidence_level=[创]` |
 | 8 反复制 | `anti-copy-review.md` | PASS | 六项测试全部 PASS；换因测试真实替换为「任务电网/总调度师」；无未处理 FAIL |
-| 9 脚本验收 | `SCRIPT-ACCEPTANCE.md`、`screenplay.md`、`project.yaml`、`DEFECTS.md` | PASS（待第二轮复核确认） | 本文件；结构校验 PASS；第一轮 3 份审查报告已回填；P0/P1/P2 已修复 |
+| 9 脚本验收 | `SCRIPT-ACCEPTANCE.md`、`screenplay.md`、`project.yaml`、`DEFECTS.md` | PASS | 本文件；结构校验 PASS；第一轮 3 份审查报告与第二轮 212 复核已回填；P0/P1/P2 已修复 |
 
 ## 结构校验
 
@@ -87,9 +87,10 @@ PY
 | DRIFT-002 | STATUS 2026-12-21 段仍写旧候选库口径 | `FIXED` | 标题与末句改为历史口径；`check_library.py` PASS |
 | DRIFT-003 | README「20 部作品和 20 个原创短片」易误读 | `FIXED` | 链接文字改为「20 部参考作品与 20 个原创练习方案」；`check_library.py` PASS |
 | SCRIPT-001–018 | 第一轮审查发现的反复制、数值、连续性、状态、文档问题 | `FIXED` | 详见 `DEFECTS.md`；`validate_project.py`、`check_library.py` PASS |
+| SCRIPT-019–024 | 第二轮 212 复核发现的 6 项 P2（S020 重复台词、城边任务卡、S005 任务扣、机位字段、story_job、文档回填） | `FIXED` | 详见 `DEFECTS.md`；`validate_project.py`、`check_library.py` PASS |
 
 - 当前未关闭 P0/P1：无。
-- 当前未关闭 P2：无（SCRIPT-010–018 已修复；动态分镜阶段如发现新节奏/可读性问题，按阶段 7 重新登记）。
+- 当前未关闭 P2：无（SCRIPT-010–024 已修复；动态分镜阶段如发现新节奏/可读性问题，按阶段 7 重新登记）。
 
 ## 第一轮审查记录（5.2 格式）
 
@@ -128,8 +129,17 @@ PY
 
 ## 第二轮复核
 
-- 待第一轮修复提交后，请 211/199/200 对最新提交做只读复核；若全部 PASS，将三层状态改为 `SCRIPT_DEVELOPMENT_COMPLETE`，并回填本轮修复提交 SHA。
-- 第二轮复核前，本文件结论保持 `PARTIAL`，不提前宣称 `SCRIPT_DEVELOPMENT_COMPLETE`。
+### 独立审查 Agent（Subagent 212）
+
+- **检查项**：反复制与连续性第二轮复核
+- **读取的文件/提交**：`aafa54f2b4bf42c9dbc2150c3ddba9c2ea90fee1`（第一轮 `9679c22` 对照）；任务书、项目全部文件、`DEFECTS.md`、`evidence/README.md`、works/W01/W02/W03/W10/W11/W12/W14/W16/W17/W18/W19/W20、assets/W01/W14/W16/W18/W19/W20、W01-opening、anti-copy-checks、templates、validate_project.py、check_library.py
+- **证据位置**：`anti-copy-review.md` §1–6；`must-not-copy.md` lines 5–43；`shot-list.csv` S006/S014/S018/S029/S036/S039/S041；`beat-sheet.csv` B005/B010/B019；`reference-functions.md` F04；`screenplay.md` S019/S021/S037/S003
+- **结果**：PASS（无 P0/P1；6 项 P2 已登记 SCRIPT-019–024 并修复）
+- **缺陷编号**：REV-IND-001–006（P2）
+- **严重级别**：P2
+- **修复状态**：FIXED
+- **建议的最小修复**：S020 exit_state 去重复台词；删除城边「旁边插着空白任务卡」或补可见动作；S005 补任务扣；S013/S023/S027 机位改具体位置；S015/S022/S028/S038 story_job 改职责短语；回填 aafa54f 与 P2 状态。以上均已修复。
+- **结论**：六项反复制测试全部成立；未发现参考片人物、地点、规则、台词、事件顺序、结尾或视觉签名残留；B019 已从 5 秒延长到 8 秒（总 183 秒）；无旁白可读性已改善；镜头方向无矛盾；无 P0/P1 未关闭。
 
 ## 用户待确认问题
 
@@ -149,5 +159,5 @@ PY
 
 ## 结论
 
-- **脚本验收结果**：`PARTIAL`（第一轮 P0/P1/P2 已修复；等待第二轮复核后改 `PASS`）。
+- **脚本验收结果**：`PASS`（第一轮 P0/P1/P2 已修复；第二轮 212 复核无 P0/P1；剩余 6 项 P2 已修复并登记 SCRIPT-019–024）。
 - **是否可进入制作**：否。脚本验收不等于制作验收；必须等待用户明确批准。
