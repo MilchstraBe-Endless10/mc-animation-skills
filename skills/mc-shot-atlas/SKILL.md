@@ -172,6 +172,17 @@ description: Query Minecraft animation references by work W01–W20, split part,
 - [W10P1-sound.md](references/W10P1-sound.md)　W10 声音卡：响度、ASR 分段与机器边界
 - [W12P1-sound.md](references/W12P1-sound.md)　W12 声音卡：响度、中文 ASR 分段与机器边界
 - [W11P1-sound.md](references/W11P1-sound.md)　W11 声音卡：响度、英文歌词/对白 ASR 分段与机器边界
+- [W01P1-sound.md](references/W01P1-sound.md)　W01 声音卡：响度、繁体中文旁白 ASR 分段与机器边界
+- [W02P1-sound.md](references/W02P1-sound.md)　W02 声音卡：响度、中文对白 ASR 分段与机器边界
+- [W03P1-sound.md](references/W03P1-sound.md)　W03 声音卡：响度、中文对白 ASR 分段与机器边界
+- [W13P1-sound.md](references/W13P1-sound.md)　W13 声音卡：响度、繁体中文对白 ASR 分段与机器边界
+- [W14P1-sound.md](references/W14P1-sound.md)　W14 声音卡：响度、重复句幻觉与机器边界
+- [W15P1-sound.md](references/W15P1-sound.md)　W15 声音卡：响度、中文对白 ASR 分段与机器边界
+- [W16P1-sound.md](references/W16P1-sound.md)　W16 声音卡：响度、中文对白 ASR 分段与机器边界
+- [W17P1-sound.md](references/W17P1-sound.md)　W17 声音卡：响度、中文对白 ASR 分段与机器边界
+- [W18P1-sound.md](references/W18P1-sound.md)　W18 声音卡：响度、俄语音乐标签幻觉与机器边界
+- [W19P1-sound.md](references/W19P1-sound.md)　W19 声音卡：响度、繁体中文对白 ASR 分段与机器边界
+- [W20P1-sound.md](references/W20P1-sound.md)　W20 声音卡：响度、中文对白 ASR 分段与机器边界
 - [W04-sound.md](references/W04-sound.md)　W04 声音卡：响度、ASR 结果与未核项
 ## 先区分证据
 
