@@ -83,6 +83,9 @@ def segment(folder):
 
 
 if __name__ == '__main__':
-    import sys
-    for folder in map(Path,sys.argv[1:]):
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('folders', nargs='+', type=Path)
+    args = parser.parse_args()
+    for folder in args.folders:
         print(folder.name,segment(folder))

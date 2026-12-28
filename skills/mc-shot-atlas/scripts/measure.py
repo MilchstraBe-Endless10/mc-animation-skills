@@ -45,6 +45,8 @@ if __name__ == '__main__':
     parser.add_argument('cache', type=Path)
     parser.add_argument('--jobs', type=int, default=3)
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error('--jobs must be >= 1')
     args.cache.mkdir(parents=True, exist_ok=True)
     files = [p for p in args.media.glob('BV*_p*.mp4') if not (args.cache/p.stem/'pts.npz').is_file()]
     files.sort(key=lambda x: x.stat().st_size)

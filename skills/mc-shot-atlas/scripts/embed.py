@@ -69,6 +69,8 @@ if __name__=='__main__':
     parser.add_argument('--threads',type=int,default=2)
     parser.add_argument('--count',type=int,default=1)
     args=parser.parse_args()
+    if args.threads < 1 or args.count < 0:
+        parser.error('--threads must be >= 1 and --count must be >= 0')
     model=session(args.cache/'clip/vision_model_quantized.onnx',args.threads)
     while True:
         ready=sorted(args.cache.glob('BV*/pts.npz'),key=lambda p:p.stat().st_size)

@@ -5,7 +5,10 @@ from pathlib import Path
 import numpy as np
 
 if __name__=='__main__':
-    cache=Path(sys.argv[1]).resolve()
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('cache',type=Path)
+    cache=parser.parse_args().cache.resolve()
     for meta in sorted(cache.glob('BV*/pts.npz')):
         output=meta.with_name('flow.bin')
         with output.open('xb') as f:

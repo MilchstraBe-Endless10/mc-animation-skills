@@ -46,8 +46,15 @@ def fill(d,media,net):
 
 
 if __name__=='__main__':
-    cache,media=map(Path,sys.argv[1:3])
-    count=int(sys.argv[3])
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('cache',type=Path)
+    parser.add_argument('media',type=Path)
+    parser.add_argument('count',type=int)
+    args=parser.parse_args()
+    if args.count < 1:
+        parser.error('count must be >= 1')
+    cache,media,count=args.cache,args.media,args.count
     net=session(cache/'clip/vision_model_quantized.onnx',2)
     while True:
         ready=sorted(cache.glob('BV*/probes.npz'))

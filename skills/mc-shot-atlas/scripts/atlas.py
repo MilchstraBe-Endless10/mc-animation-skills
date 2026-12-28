@@ -43,7 +43,7 @@ def search_text(r):
                     ['编号','章','拍','连续画面记录','剪接建议','媒体'])
 
 
-def select(table, a):
+def matches(table, a):
     for n,r in enumerate(table,1):
         if a.shot and n!=a.shot:continue
         if a.at is not None and not float(r['起秒'])<=a.at<float(r['止秒']):continue
@@ -56,7 +56,12 @@ def select(table, a):
         if a.find and not all(term in search_text(r) for term in a.find):continue
         if a.min_seconds and float(r['秒数'])<a.min_seconds:continue
         if a.history and not r['画面摘记']:continue
-        for j in range(max(0,n-1-a.around),min(n+a.around,len(table))):
+        yield n-1
+
+
+def select(table, a):
+    for n in matches(table,a):
+        for j in range(max(0,n-a.around),min(n+a.around+1,len(table))):
             yield j
 
 
@@ -113,15 +118,21 @@ def run():
     if not chosen:p.error('找不到作品')
     beats={(r['work'],r['beat']):r for r in read(ROOT/'references/beats.csv')}
     result=[]
+    player_bundle=None
     for meta in chosen:
         table=list(annotated(meta['编号']))
+        hits=list(matches(table,a))
+        if not hits:continue
         subset=sorted(set(select(table,a)))
         result.extend(table[n] for n in subset)
+        if a.player and player_bundle is None:
+            player_bundle=(meta,table,hits[0])
     if not result:p.error('未匹配任何镜头，请检查分 P、时间或筛选条件')
     try:
         if a.player:
             html=(ROOT/'assets/review.html').read_text(encoding='utf8')
-            bundle=json.dumps([meta,table,subset[0]],ensure_ascii=False).replace('<',r'\u003c')
+            meta,table,start=player_bundle
+            bundle=json.dumps([meta,table,start],ensure_ascii=False).replace('<',r'\u003c')
             with a.player.open('x',encoding='utf8') as f:
                 f.write(html.replace('/*DATA*/null',bundle))
         if a.csv:

@@ -59,4 +59,7 @@ def build(cache):
 
 
 if __name__=='__main__':
-    build(Path(sys.argv[1]))
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('cache',type=Path)
+    build(parser.parse_args().cache)

@@ -61,6 +61,11 @@ def main():
         data=t.read_text(encoding='utf8').split('const data=',1)[1].split(';\nconst el=',1)[0]
         meta,table,start=json.loads(data)
         check(meta['编号']=='W07P2' and start==0,'P2 initial')
+        around=tmp/'around.html'
+        cli(tool,'W19','--shot',79,'--around',3,'--player',around)
+        data=around.read_text(encoding='utf8').split('const data=',1)[1].split(';\nconst el=',1)[0]
+        around_meta,around_table,around_start=json.loads(data)
+        check(around_table[around_start]['编号']=='W19P1-S0079','player around start')
         check(table[1]['编号'] in cli(tool,'W07P2','--at',table[1]['起秒']),'half open')
         cli(tool,'W07','--at',0,fail=True)
         cli(tool,'W07P2','--at',meta['时长'],fail=True)
@@ -70,6 +75,14 @@ def main():
         pace=ROOT/'scripts/retime.py'
         cli(pace,'W19P1',73,82,'W14',out,'--duration','36')
         cli(pace,'W19P1',73,82,'W14',out,fail=True)
+        cli(pace,'W19P1',73,82,'W14',tmp/'bad0.md','--duration','0',fail=True)
+        cli(pace,'W19P1',73,82,'W14',tmp/'bad1.md','--blend','nan',fail=True)
+        cli(pace,'W19P1',82,73,'W14',tmp/'bad2.md',fail=True)
+        cli(pace,'W07',1,2,'W14',tmp/'bad3.md',fail=True)
+        cli(tool,'ALL','--shot',1,fail=True)
+        cli(tool,'W01','--beat','B1',fail=True)
+        cli(tool,'W01','--limit',-1,fail=True)
+        cli(tool,'W99',fail=True)
         cli(BASE/'skills/mc-animation-storytelling/scripts/draft.py',out,tmp/'v1')
         draft=list(read(tmp/'v1/shot-list.csv'))
         check(len(draft)==6 and sum(D(x['duration_s']) for x in draft)==36,'retime')

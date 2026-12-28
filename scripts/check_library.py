@@ -99,6 +99,19 @@ def edits(tmp):
     edited.write_text(change('0'), encoding='utf-8')
     run(DRAFT, edited, tmp/'bad', error='正数')
     check(not (tmp/'bad').exists(), 'partial output')
+    bad_cases = [
+        ('no_title', original.replace('# 这份工作只需要点头吗', '', 1), '第一行'),
+        ('missing_field', original.replace('| 目标 | 替同事看摊十分钟 |\n', '', 1), '六个改写字段'),
+        ('bad_row', original.replace('| 培训 | 4 |', '| 培训 | 4 | 多 |', 1), '格式有误'),
+        ('negative', original.replace('| 培训 | 4 |', '| 培训 | -1 |', 1), '正数'),
+        ('four_decimals', original.replace('| 培训 | 4 |', '| 培训 | 4.1234 |', 1), '三位小数'),
+    ]
+    for label, text, error in bad_cases:
+        bad = tmp/f'bad_{label}.md'
+        bad.write_text(text, encoding='utf-8')
+        out = tmp/f'bad_{label}_out'
+        run(DRAFT, bad, out, error=error)
+        check(not out.exists(), label)
 
 
 def main():
@@ -106,12 +119,17 @@ def main():
     cards = sorted((REF/'works').glob('W*.md'))
     check(len(cards) >= 20 and {p.stem for p in cards} ==
           {p.stem for p in (STORY/'assets').glob('W*.md')}, 'missing card')
-    for md in [ROOT/'README.md', ROOT/'STATUS.md', *(ROOT/'skills').rglob('*.md'),
-               *(ROOT/'reference-cards').glob('*.md')]:
+    for md in [ROOT/'README.md', ROOT/'STATUS.md', ROOT/'PROCESS.md', ROOT/'CONTRIBUTING.md',
+               *(ROOT/'docs').rglob('*.md'), *(ROOT/'skills').rglob('*.md'),
+               *(ROOT/'reference-cards').glob('*.md'), *(ROOT/'projects').rglob('*.md'),
+               *(ROOT/'reports').rglob('*.md'), *(ROOT/'templates').rglob('*.md')]:
         for url in re.findall(r'\]\(([^)]+)\)', md.read_text(encoding='utf-8')):
             part = urlsplit(url)
             if not part.scheme and part.path:
                 check((md.parent/part.path).is_file(), (md, url))
+    for skill in (ROOT/'skills').glob('*/SKILL.md'):
+        text = skill.read_text(encoding='utf-8')
+        check(text.startswith('---\n') and f'name: {skill.parent.name}' in text, skill)
     run(VALIDATE, ROOT/'templates')
     segments = groups = chapters = 0
     with TemporaryDirectory(dir=ROOT) as temp:

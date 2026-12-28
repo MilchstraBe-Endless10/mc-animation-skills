@@ -19,8 +19,10 @@ def main():
     p.add_argument("--width", type=int, default=224)
     args = p.parse_args()
     meta = next((m for m in read(INDEX/"index.csv") if m["编号"] == args.work), None)
-    if not meta or args.width < 128 or args.width % 32:
-        p.error("require media key and width divisible by 32, >=128")
+    if not meta:
+        p.error("unknown media key")
+    if args.width < 128 or args.width % 32:
+        p.error("width must be divisible by 32 and >=128")
     table = list(rows(INDEX/args.work))
     if not 1 <= args.first <= args.last <= len(table):
         p.error("bad interval")
@@ -34,6 +36,8 @@ def main():
     idx, n = args.first-1, 0
     out = args.dest / f"{args.work}_{args.first}_{args.last}"
     path = args.source / (meta["媒体"]+".mp4")
+    if not path.is_file():
+        p.error(str(path))
     with av.open(str(path)) as video:
         stream = video.streams.video[0]
         stream.thread_count = 2

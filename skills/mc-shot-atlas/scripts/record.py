@@ -28,7 +28,10 @@ def write_csv(path, headers, records):
 
 def review(source, key, notes, folders, apply):
     import av
-    meta = next(m for m in read(INDEX/"index.csv") if m["编号"] == key)
+    meta = next((m for m in read(INDEX/"index.csv") if m["编号"] == key), None)
+    require(meta is not None, f"unknown media key {key}")
+    source_path = source/(meta["媒体"]+".mp4")
+    require(source_path.is_file(), f"missing media {source_path}")
     base = {r["编号"]:r for r in rows(INDEX/key)}
     checked = REF/"checked"/(key+".csv")
     previous = {r["编号"]:r for r in read(checked)}
@@ -46,7 +49,7 @@ def review(source, key, notes, folders, apply):
             require((folder/f["page"]).is_file(), f["page"])
             groups[f["id"]].append(f)
     require(ids==groups.keys(), "notes and displayed intervals differ")
-    with av.open(str(source/(meta["媒体"]+".mp4"))) as stream:
+    with av.open(str(source_path)) as stream:
         s = stream.streams.video[0]
         scale = s.time_base
         pts = sorted(pkt.pts for pkt in stream.demux(s) if pkt.pts is not None)
@@ -145,4 +148,7 @@ if __name__=="__main__":
     parser.add_argument("notes",type=Path)
     parser.add_argument("folders",type=Path,nargs="+")
     parser.add_argument("--apply",action="store_true")
-    review(**vars(parser.parse_args()))
+    try:
+        review(**vars(parser.parse_args()))
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))

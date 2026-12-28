@@ -26,7 +26,7 @@ def retime(src,body,target=None,blend=Decimal('.55')):
     if not parsed:raise ValueError('未找到七列镜头表')
     old=[Decimal(c[1]) for c in parsed.values()]
     total=Decimal(str(target)) if target is not None else sum(old)
-    if not total.is_finite() or total<=0 or min(old)<=0 or not Decimal(0)<=blend<=1:
+    if not total.is_finite() or total<=0 or min(old)<=0 or not blend.is_finite() or not Decimal(0)<=blend<=1:
         raise ValueError('总长与起始镜长必须为正，混合比在 0 与 1 之间')
     curve=weights(src,len(old))
     accum=last=Decimal(0)
