@@ -80,3 +80,15 @@
   - 当前没有动态分镜/制作资产。
   - 任务书和验收文件都要求用户明确批准后才能进入该阶段；本审计未替用户批准。
 - **未执行**：未改动脚本内容，未修复上述 P2，未合并 main，未创建 PR，未创建 Tag/Release。
+
+
+## 2026-12-28 后续回读（修复后）
+
+- **修复分支最新 HEAD**：`a7c11c092b76a3f68a24fc83507bf564e3da93cf`
+- **修复提交**：`a7c11c092b76a3f68a24fc83507bf564e3da93cf`（`fix(script): sync acceptance summary through SCRIPT-028`）
+- **直接回读结果**：
+  - `projects/original-sandbox/DEFECTS.md` 顶部已改为 `SCRIPT-001–SCRIPT-028`；
+  - `projects/original-sandbox/SCRIPT-ACCEPTANCE.md` 结论已改为 `SCRIPT-019–028` 全部修复，当前无未关闭 P0/P1/P2；
+  - 未发现本报告所述的两处旧范围残留。
+- **后续判定**：上述两项 P2 文档漂移已 FIXED。原报告的 `PARTIAL` 是以 `b87e6fd03aefaf357e24f4cdaca22a06787ee2c6` 为基线的历史判定，不能覆盖修复后的当前状态；修复后脚本层判定为 `PASS`。
+- **边界**：本次后续回读使用 GitHub 文件读取，未在本环境重新运行本地 Python 命令，因此不新增“本地命令已执行”的声称。动态分镜、场景、模型、动画、渲染仍为 `NOT_STARTED`；是否进入 `ANIMATIC_IN_PROGRESS` 仍须用户明确批准。
