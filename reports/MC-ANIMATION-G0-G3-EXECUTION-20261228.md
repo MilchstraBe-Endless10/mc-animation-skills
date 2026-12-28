@@ -1,3 +1,5 @@
+> **用户决定（2026-12-28）**：不进入动画制作。本报告仅作为文档存档，不执行灰盒、动态分镜、动画、灯光或渲染；原创制作保持 `ORIGINAL_PRODUCTION_NOT_STARTED`。
+
 # 《空白任务》G0–G3 灰盒前执行报告
 
 - 项目：`projects/original-sandbox/`

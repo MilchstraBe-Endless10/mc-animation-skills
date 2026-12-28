@@ -1,3 +1,5 @@
+> **用户决定（2026-12-28）**：不要进入动画制作。本文件仅作为文档存档，不执行 G0–G5，不生成灰盒、动态分镜、动画、灯光或渲染；`ANIMATIC_PLAN_READY` 只表示计划文本存在，不表示已批准或已执行。原创制作保持 `ORIGINAL_PRODUCTION_NOT_STARTED`。
+
 # 《空白任务》动态分镜实施计划与验证矩阵
 
 - 项目：`projects/original-sandbox/`

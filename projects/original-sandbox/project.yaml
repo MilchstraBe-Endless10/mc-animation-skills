@@ -37,6 +37,7 @@ story:
   choice_cost: "按完成：城市永远 100%，但树屋、发光种子、方块花消失；按新建任务：进度 99%，失去任务扣，但空白保留。"
   ending_result: "阿缺新建空白任务，进度停在 99%，小豆歪放方块，老矩把权限改成所有人，阿缺摘任务扣走进空白。"
   status: SCRIPT_DEVELOPMENT_COMPLETE
+# 用户 2026-12-28 明确不进入动画制作；以下制作项保持未开始，仅文档/脚本层。
 production:
   animatic: 未开始
   greybox: 未开始
