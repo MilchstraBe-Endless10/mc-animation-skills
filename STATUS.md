@@ -59,6 +59,7 @@
 - 原创脚本：`SCRIPT_DEVELOPMENT_COMPLETE`（项目包 `projects/original-sandbox/` 已写入意图、标题、开场缺口、因果引擎、章节接力、故事圣经、章节大纲、19 拍、42 镜、剧本、反复制审查、`DEFECTS.md` 与 `SCRIPT-ACCEPTANCE.md`；第一轮 3 份审查报告发现 1 P0 / 8 P1 / 若干 P2，第二轮 212/211/200 复核无 P0/P1，后续独立审查登记 `SCRIPT-026`–`SCRIPT-028` 并已最小修复；共登记 `SCRIPT-001`–`SCRIPT-028` 全部 FIXED；结构校验与独立时间/字段回归 PASS；最终独立审查报告待本分支回读）。
 - 原创制作：`ORIGINAL_PRODUCTION_NOT_STARTED`（用户 2026-12-28 明确：不要进入动画制作；只保留文档/脚本。`ANIMATIC-PLAN.md` 与 G0–G4 报告仅作为文档存档，不执行灰盒、动态分镜、动画、渲染；没有用户项目的场景、模型、资产、动画、渲染和成片审片证据）。
 - 跨平台：`NOT_STARTED`（缺少抖音源，不得宣称已完成）。
+- Skills 全流程回归：`reports/MC-ANIMATION-SKILLS-FULL-REGRESSION-20261228.md`（四个 Skills、20 部样稿、逐镜查询/播放页/节奏试排、连续缩帧/入账、重建脚本链；本轮修复 6 类问题，测试路径 PASS；未进入动画制作）。
 - 项目总状态：`PROJECT_COMPLETE=NO`。
 
 下一步不是制作：按用户 2026-12-28 的决定，停在文档/脚本层；不建模、不搭场景、不做动态分镜执行、不做动画、不渲染。每一项缺陷仍按 [MC 动画项目执行总任务书](docs/MC-ANIMATION-EXECUTION-PROMPT.md) 登记、最小修复、专项测试、总回归并留下提交记录。
